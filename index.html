@@ -1,0 +1,1115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Model Atlas</title>
+<meta name="description" content="Compare OpenAI, Anthropic and Google benchmark scores and $200 subscription costs.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#182925;--muted:#596f64;--green:#176a53;--lime:#d9f46b;--paper:#f7f8f2;--line:#e1e7dc;
+--surface:#fff;--card-line:#e5eae1;--shadow:#163b2810;--chip-line:#d8e3d8;--chip-on-bg:#e7f2e6;--chip-on-fg:#215e47;--chip-on-line:#a7cab0;
+--grid:#eaf0e8;--axis:#5b7065;--axis-title:#324f41;--label-halo:#fff;--tip-line:#dbe5d9;--tip-muted:#536b5d;--tip-shadow:#172f2828;
+--quad-good:#f0f7e8;--quad-bad:#f7f8f5;--warn-bg:#fff3df;--warn-line:#f3cf9b;--warn-fg:#854200;--tab-on-fg:#fff;
+--openai:#247c65;--anthropic:#bd6843;--google:#3a68c8;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--ink:#e4ece6;--muted:#9db1a5;--green:#7fd1a8;--lime:#d9f46b;--paper:#111a17;--line:#26342e;
+--surface:#17221e;--card-line:#25332d;--shadow:#00000040;--chip-line:#33463d;--chip-on-bg:#1f3a2f;--chip-on-fg:#bfe8cf;--chip-on-line:#3f6a55;
+--grid:#22302a;--axis:#93a89b;--axis-title:#c2d3c8;--label-halo:#17221e;--tip-line:#33463d;--tip-muted:#9db1a5;--tip-shadow:#00000066;
+--quad-good:#1a2b22;--quad-bad:#141e1a;--warn-bg:#3a2a12;--warn-line:#7a5420;--warn-fg:#f5c27a;--tab-on-fg:#111a17;
+--openai:#4cb894;--anthropic:#e0875f;--google:#7aa2f0;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:'DM Sans',-apple-system,BlinkMacSystemFont,sans-serif;font-size:14px;-webkit-font-smoothing:antialiased}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.shell{max-width:1440px;margin:auto;padding-left:max(16px,5.5%,env(safe-area-inset-left,0px));padding-right:max(16px,5.5%,env(safe-area-inset-right,0px))}
+header{min-height:65px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand,h2{font-family:'Space Grotesk',sans-serif;font-weight:700;letter-spacing:-.045em;margin:0}
+.brand{font-size:24px;display:flex;align-items:center;gap:9px}
+.mark{display:grid;place-items:center;background:var(--ink);color:var(--lime);width:30px;height:30px;border-radius:9px;font-size:17px}
+header time{color:var(--muted);font-size:12px}
+.nav-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:21px 0 14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px}
+.tab,.chip{border:1px solid var(--chip-line);background:transparent;color:var(--muted);border-radius:30px;padding:8px 13px;white-space:nowrap;font-size:13px;font-weight:600}
+.tab.active{background:var(--ink);border-color:var(--ink);color:var(--tab-on-fg)}
+.tab:focus-visible,.chip:focus-visible,.archive-item:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.archive-wrap{position:relative;margin-left:auto}
+.archive-toggle{display:inline-flex;align-items:center;gap:6px;border-style:dashed}
+.archive-toggle.active{border-style:solid}
+.archive-toggle svg{width:12px;height:12px;transition:transform .15s ease}
+.archive-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.archive-menu{position:absolute;right:0;top:calc(100% + 6px);z-index:20;min-width:190px;padding:6px;border:1px solid var(--tip-line);border-radius:12px;background:var(--surface);box-shadow:0 10px 28px var(--tip-shadow);display:grid;gap:2px}
+.archive-menu-label{padding:4px 10px 6px;font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.archive-item{border:0;background:transparent;color:var(--ink);text-align:left;padding:8px 10px;border-radius:8px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.archive-item:hover{background:var(--quad-good)}
+.archive-item.active{background:var(--chip-on-bg);color:var(--chip-on-fg)}
+.workspace{display:grid;gap:14px;padding-bottom:38px}
+.card{min-width:0;background:var(--surface);border:1px solid var(--card-line);border-radius:18px;box-shadow:0 8px 30px var(--shadow);padding:22px 26px}
+.chart-head{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.chart-heading{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;min-width:0}
+.chart-head h2{font-size:27px}
+.archived-pill{display:inline-flex;align-items:center;padding:3px 8px;border-radius:999px;border:1px solid var(--chip-line);color:var(--muted);font-size:11px;font-weight:600}
+.coverage-warning{display:inline-flex;align-items:baseline;gap:6px;margin:0;padding:4px 8px;border:1px solid var(--warn-line);border-radius:7px;background:var(--warn-bg);color:var(--warn-fg);font-size:.875rem;font-weight:600;line-height:1.35}
+.source{font-size:12px;color:var(--green);white-space:nowrap;text-decoration-thickness:1px;text-underline-offset:4px}
+.filters{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:13px 0 8px}
+.chips{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.chip{display:inline-flex;align-items:center;gap:4px;padding:5px 9px;font-size:11px}
+.chip.active{background:var(--chip-on-bg);color:var(--chip-on-fg);border-color:var(--chip-on-line)}
+.generation-button{font-size:.875rem}
+.sub-note a{color:var(--green)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%}
+.chart-wrap{width:100%;overflow:hidden}
+#chart{width:100%;height:auto;display:block}
+.axis{font:11px 'DM Sans',sans-serif;fill:var(--axis)}
+.grid{stroke:var(--grid);stroke-width:1}
+.chart-note{border-top:1px solid var(--grid);padding-top:9px;margin:4px 0 0;color:var(--muted);font-size:12px;line-height:1.45}
+.axis-title{font-weight:700;fill:var(--axis-title);font-size:11px}
+.model-label{font:700 11px 'DM Sans',sans-serif;paint-order:stroke;stroke:var(--label-halo);stroke-width:3px;stroke-linejoin:round;pointer-events:bounding-box}
+.series-line{fill:none;stroke-width:1.7px;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 4;stroke-opacity:.68;pointer-events:none}
+.series-line.is-series-active{stroke-width:2.4px;stroke-opacity:1}
+.leader{stroke-width:1;stroke-opacity:.48;pointer-events:none}
+.plot-item{cursor:pointer;outline:none}.plot-hit{fill:transparent}.plot-dot{stroke:var(--surface);stroke-width:1.35px;pointer-events:none}
+#chart.has-series-focus [data-series]:not(.is-series-active){opacity:.24}
+.plot-item.is-active .plot-dot,.plot-item:focus-visible .plot-dot{stroke:var(--ink);stroke-width:1.7px}
+.plot-item.is-series-active .model-label{fill:var(--ink)!important}
+.plot-item.is-active .model-label,.plot-item:focus-visible .model-label{fill:var(--ink)!important;text-decoration:underline}
+.plot-tip{position:fixed;z-index:10;pointer-events:none;min-width:min(205px,calc(100vw - 16px));max-width:calc(100vw - 16px);border:1px solid var(--tip-line);border-radius:10px;background:var(--surface);box-shadow:0 6px 20px var(--tip-shadow);padding:10px 12px;font-size:12px;color:var(--ink)}
+.tip-title{display:flex;align-items:center;gap:6px;font-size:13px}.tip-title .dot{margin:0;flex:none}
+.tip-setting{color:var(--tip-muted);margin-top:3px}.plot-tip dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:8px 0 0;border-top:1px solid var(--grid);padding-top:7px}
+.plot-tip dt{color:var(--tip-muted)}.plot-tip dd{text-align:right;margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+.effort-table-wrap{overflow:auto;margin-top:8px}
+.effort-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
+.effort-table th,.effort-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
+.effort-table td:nth-child(n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:540px){
+  .shell{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+  .card{padding:13px 12px;border-radius:12px}
+  .chart-head h2{font-size:22px}
+  .nav-row{gap:5px;margin:14px 0 9px}
+  .tabs{gap:5px}
+  .tab{font-size:11px;padding:6px 9px}
+  .archive-wrap{margin-left:0}
+  .archive-menu{left:0;right:auto}
+  .effort-table{font-size:12px}
+}
+@media(max-width:360px){.chip{padding:5px 7px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+  <h1 class="brand"><span class="mark" aria-hidden="true">✳</span>Model Atlas</h1>
+  <time datetime="2026-12-10">Dec 10, 2026</time>
+</header>
+<div class="nav-row">
+  <nav id="tabs" class="tabs" aria-label="Benchmarks"></nav>
+  <div class="archive-wrap" id="archive-wrap">
+    <button type="button" class="tab archive-toggle" id="archive-toggle" aria-haspopup="menu" aria-expanded="false">
+      <span id="archive-label">Archive</span>
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5"/></svg>
+    </button>
+    <div class="archive-menu" id="archive-menu" role="menu" hidden>
+      <div class="archive-menu-label">Archived benchmarks</div>
+      <div id="archive-items"></div>
+    </div>
+  </div>
+</div>
+<main class="workspace">
+<section class="card" aria-labelledby="title">
+  <div class="chart-head">
+    <div class="chart-heading">
+      <h2 id="title"></h2>
+      <span id="archived-pill" class="archived-pill" hidden>Archived</span>
+      <p id="coverage-warning" class="coverage-warning" role="status" hidden><span aria-hidden="true">⚠</span><span id="coverage-message"></span></p>
+    </div>
+    <a class="source" id="source" target="_blank" rel="noreferrer">Source ↗</a>
+  </div>
+  <div class="filters">
+    <div class="chips" id="providers" role="group" aria-label="Provider"></div>
+    <button type="button" class="chip generation-button" id="previous-generation" aria-pressed="false">Previous generation</button>
+  </div>
+  <div class="chart-wrap"><svg id="chart" role="group" aria-label="Score versus cost scatter plot"></svg></div>
+  <div id="plot-tip" class="plot-tip" role="tooltip" hidden>
+    <div class="tip-title"><i class="dot" id="tip-dot"></i><strong id="tip-name"></strong></div>
+    <div class="tip-setting" id="tip-setting"></div>
+    <dl><dt id="tip-score-label"></dt><dd id="tip-score"></dd><dt id="tip-cost-label"></dt><dd id="tip-cost"></dd><dt id="tip-week-label">Share of weekly limit</dt><dd id="tip-week"></dd></dl>
+  </div>
+  <p class="chart-note sub-note" id="sub-note"></p>
+</section>
+<section class="card" id="effort-panel" hidden aria-labelledby="effort-title">
+  <h2 id="effort-title">Results</h2>
+  <div class="effort-table-wrap"><table class="effort-table" aria-labelledby="effort-title">
+    <thead id="effort-head"></thead><tbody id="effort-rows"></tbody>
+  </table></div>
+</section>
+</main>
+</div>
+<script id="atlas-data">
+// Sources and snapshot dates are displayed in the benchmark tabs.
+// Shared lineup for every benchmark. Each family is ordered [latest, immediate predecessor].
+const modelLineup = [
+  ["Claude Fable 5.2", "Claude Fable 5.1"],
+  ["Claude Opus 5.5", "Claude Opus 5"],
+  ["Claude Sonnet 5.5", "Claude Sonnet 5"],
+  ["Claude Haiku 5.5", "Claude Haiku 4.5"],
+  ["GPT-6.2 Astra", "GPT-6 Astra"],
+  ["GPT-6.2 Sol", "GPT-6.1 Sol"],
+  ["GPT-6.1 Terra", "GPT-5.6 Terra"],
+  ["GPT-6 Luna", "GPT-5.6 Luna"],
+  ["Gemini 4 Carbon", "Gemini 3.1 Pro"],
+  ["Gemini 4 Neon", null],
+  ["Gemini 4 Argon", null],
+  ["Gemini 4 Hydrogen", "Gemini 3.8 Flash"]
+];
+
+// BenchCAD 2.1 Core, lab-specific harness board. Scores and costs marked ≈
+// by the publisher are estimates transcribed from Anthropic's chart.
+const benchCadResults = [
+  {model: "Claude Fable 5.2", effort: 'max', score: 0.835, cost: 51, estimatedCost: true},
+  {model: "GPT-6.2 Astra", effort: 'max', score: 0.825, cost: 5.4},
+  {model: "GPT-6.2 Sol", effort: 'max', score: 0.731, cost: 1.6},
+  {model: "Claude Opus 5.5", effort: 'max', score: 0.653, cost: 20, interval: 0.014},
+  {model: "GPT-6 Astra", effort: 'max', score: 0.626, cost: 9.7},
+  {model: "Claude Sonnet 5.5", effort: 'max', score: 0.609, cost: 16, interval: 0.024},
+  {model: "GPT-6.1 Sol", effort: 'max', score: 0.526, cost: 1.6},
+  {model: "Claude Fable 5.1", effort: 'max', score: 0.444, cost: 35, interval: 0.022},
+  {model: "Claude Haiku 5.5", effort: 'max', score: 0.229, cost: 3.2, interval: 0.009},
+  {model: "GPT-6.2 Astra", effort: 'xhigh', score: 0.776, cost: 3.4},
+  {model: "GPT-6.2 Astra", effort: 'high', score: 0.746, cost: 2.9},
+  {model: "Claude Fable 5.2", effort: 'xhigh', score: 0.740, cost: 23, estimatedScore: true, estimatedCost: true},
+  {model: "GPT-6.2 Sol", effort: 'xhigh', score: 0.704, cost: 1.0},
+  {model: "GPT-6.2 Astra", effort: 'medium', score: 0.685, cost: 1.9},
+  {model: "GPT-6.2 Sol", effort: 'high', score: 0.640, cost: 0.75},
+  {model: "Claude Fable 5.2", effort: 'high', score: 0.609, cost: 10, estimatedScore: true, estimatedCost: true},
+  {model: "Claude Opus 5.5", effort: 'xhigh', score: 0.545, cost: 9.0, interval: 0.016},
+  {model: "GPT-6 Astra", effort: 'xhigh', score: 0.539, cost: 6.3},
+  {model: "GPT-6 Astra", effort: 'high', score: 0.511, cost: 5.4},
+  {model: "GPT-6.1 Sol", effort: 'xhigh', score: 0.456, cost: 1.1},
+  {model: "GPT-6.2 Astra", effort: 'low', score: 0.426, cost: 0.98},
+  {model: "GPT-6.1 Sol", effort: 'high', score: 0.421, cost: 0.87},
+  {model: "GPT-6.2 Sol", effort: 'medium', score: 0.412, cost: 0.29},
+  {model: "Claude Fable 5.1", effort: 'xhigh', score: 0.405, cost: 28, interval: 0.019},
+  {model: "Claude Sonnet 5.5", effort: 'xhigh', score: 0.394, cost: 4.0, interval: 0.014},
+  {model: "GPT-6 Astra", effort: 'medium', score: 0.387, cost: 3.7},
+  {model: "Claude Fable 5.2", effort: 'medium', score: 0.324, cost: 3, estimatedScore: true, estimatedCost: true},
+  {model: "GPT-6.1 Sol", effort: 'medium', score: 0.312, cost: 0.55},
+  {model: "Claude Opus 5.5", effort: 'high', score: 0.297, cost: 2.7, interval: 0.017},
+  {model: "Claude Fable 5.2", effort: 'low', score: 0.268, cost: 2, estimatedScore: true, estimatedCost: true},
+  {model: "Claude Fable 5.1", effort: 'high', score: 0.258, cost: 13, interval: 0.013},
+  {model: "GPT-6.2 Sol", effort: 'low', score: 0.239, cost: 0.15},
+  {model: "GPT-6 Astra", effort: 'low', score: 0.203, cost: 1.1},
+  {model: "Claude Opus 5.5", effort: 'medium', score: 0.191, cost: 1.2, interval: 0.009},
+  {model: "Claude Haiku 5.5", effort: 'xhigh', score: 0.179, cost: 1.4, interval: 0.012},
+  {model: "Claude Sonnet 5.5", effort: 'high', score: 0.165, cost: 0.96, interval: 0.012},
+  {model: "Claude Fable 5.1", effort: 'medium', score: 0.157, cost: 6.1, interval: 0.011},
+  {model: "GPT-6.1 Sol", effort: 'low', score: 0.135, cost: 0.19},
+  {model: "Claude Fable 5.1", effort: 'low', score: 0.121, cost: 3.2, interval: 0.007},
+  {model: "Claude Haiku 5.5", effort: 'high', score: 0.112, cost: 0.17, interval: 0.008},
+  {model: "Claude Opus 5.5", effort: 'low', score: 0.063, cost: 0.17, interval: 0.007},
+  {model: "Claude Sonnet 5.5", effort: 'medium', score: 0.057, cost: 0.096, interval: 0.003},
+  {model: "Claude Haiku 5.5", effort: 'medium', score: 0.055, cost: 0.011, interval: 0.007},
+  {model: "Claude Sonnet 5.5", effort: 'low', score: 0.050, cost: 0.082, interval: 0.006},
+  {model: "Claude Haiku 5.5", effort: 'low', score: 0.049, cost: 0.006, interval: 0.004},
+];
+
+// Frontier3DBench leaderboard and paper Figure 5. Costs are estimated API costs.
+const frontier3DResults = [
+  {model: "GPT-6.1 Sol", effort: 'max', score: 66.02, objects: 71.21, scenes: 70.35, worlds: 58.89, cost: 1.01, estimatedCost: true},
+  {model: "GPT-6 Astra", effort: 'max', score: 63.85, objects: 68.63, scenes: 62.51, worlds: 61.28, cost: 5.58, estimatedCost: true},
+  {model: "Claude Opus 5.5", effort: 'max', score: 62.29, objects: 67.37, scenes: 62.61, worlds: 58.23, cost: 21.17, estimatedCost: true},
+  {model: "GPT-6 Luna", effort: 'max', score: 48.56, objects: 56.40, scenes: 54.14, worlds: 38.50, cost: 0.27, estimatedCost: true},
+];
+
+const editResults = [
+  {"model":"Claude Opus 5.5","effort":"low","score":59.9,"tokens":11.1,"exec":100},
+  {"model":"Claude Opus 5.5","effort":"medium","score":67.6,"tokens":14.7,"exec":99.4},
+  {"model":"Claude Opus 5.5","effort":"high","score":68.9,"tokens":17.9,"exec":99.4},
+  {"model":"Claude Opus 5.5","effort":"xhigh","score":72.1,"tokens":38.8,"exec":99.7},
+  {"model":"GPT-6.1 Sol","effort":"low","score":67,"tokens":7.1,"exec":96.2},
+  {"model":"GPT-6.1 Sol","effort":"medium","score":64.7,"tokens":7.8,"exec":94.6},
+  {"model":"GPT-6.1 Sol","effort":"high","score":70.8,"tokens":9.9,"exec":93.6},
+  {"model":"GPT-6.1 Sol","effort":"xhigh","score":74.7,"tokens":13.6,"exec":94.6},
+  {"model":"GPT-6.1 Sol","effort":"max","score":70.5,"tokens":25.6,"exec":93.3},
+  {"model":"Gemini 3.8 Flash","effort":"low","score":41,"tokens":8.6,"exec":90.7},
+  {"model":"Gemini 3.8 Flash","effort":"medium","score":57.7,"tokens":29.6,"exec":90.1},
+  {"model":"Gemini 3.8 Flash","effort":"high","score":50.3,"tokens":45.8,"exec":80.1},
+  {"model":"Gemini 3.8 Flash","effort":"max","score":58.7,"tokens":29.5,"exec":93.3},
+  {"model":"Claude Sonnet 5.5","effort":"low","score":42.9,"tokens":9.8,"exec":98.4},
+  {"model":"Claude Sonnet 5.5","effort":"medium","score":50.6,"tokens":11.7,"exec":98.7},
+  {"model":"Claude Sonnet 5.5","effort":"high","score":65.4,"tokens":18.5,"exec":99},
+  {"model":"Claude Sonnet 5.5","effort":"xhigh","score":73.7,"tokens":41.9,"exec":97.8},
+  {"model":"Kimi K3","effort":"none","score":24.4,"tokens":8.3,"exec":93.9},
+  {"model":"Kimi K3","effort":"low","score":30.8,"tokens":7.7,"exec":93.9},
+  {"model":"Kimi K3","effort":"medium","score":46.8,"tokens":14.5,"exec":94.2},
+  {"model":"Kimi K3","effort":"high","score":50.3,"tokens":14.6,"exec":96.2},
+  {"model":"Kimi K3","effort":"xhigh","score":53.8,"tokens":26.5,"exec":96.8},
+  {"model":"Kimi K3","effort":"max","score":54.5,"tokens":25.4,"exec":96.2},
+  {"model":"GPT-6 Luna","effort":"low","score":27.9,"tokens":6.3,"exec":88.8},
+  {"model":"GPT-6 Luna","effort":"medium","score":36.9,"tokens":9.2,"exec":90.7},
+  {"model":"GPT-6 Luna","effort":"high","score":42.9,"tokens":14.2,"exec":89.7},
+  {"model":"GPT-6 Luna","effort":"xhigh","score":51.6,"tokens":19.1,"exec":93.3},
+  {"model":"GPT-6 Luna","effort":"max","score":54.2,"tokens":41.7,"exec":97.4},
+  {"model":"Claude Sonnet 4.6","effort":"low","score":29.5,"tokens":17.6,"exec":98.4},
+  {"model":"Claude Sonnet 4.6","effort":"medium","score":36.2,"tokens":41.7,"exec":94.9},
+  {"model":"Claude Sonnet 4.6","effort":"high","score":35.9,"tokens":69.3,"exec":84.9},
+  {"model":"Claude Sonnet 5","effort":"low","score":24,"tokens":12.6,"exec":96.8},
+  {"model":"Claude Sonnet 5","effort":"medium","score":28.8,"tokens":17.2,"exec":96.2},
+  {"model":"Claude Sonnet 5","effort":"high","score":35.3,"tokens":26.6,"exec":96.8},
+  {"model":"Claude Sonnet 5","effort":"xhigh","score":40.1,"tokens":42.8,"exec":97.4},
+  {"model":"GPT-5.6 Luna","effort":"none","score":16,"tokens":5.3,"exec":78.2},
+  {"model":"GPT-5.6 Luna","effort":"low","score":18.3,"tokens":3.1,"exec":65.7},
+  {"model":"GPT-5.6 Luna","effort":"medium","score":26.3,"tokens":5,"exec":73.1},
+  {"model":"GPT-5.6 Luna","effort":"high","score":42.3,"tokens":13.1,"exec":92},
+  {"model":"GPT-5.6 Luna","effort":"xhigh","score":45.5,"tokens":20,"exec":94.2},
+  {"model":"GPT-5.6 Luna","effort":"max","score":55.8,"tokens":33.7,"exec":96.5},
+];
+const arenaResults = [
+  {"rank":14,"model":"Gemini 4 Hydrogen","configuration":"Gemini 4 Hydrogen (xHigh)","effort":"xhigh","score":1701,"upper":15,"lower":14,"preliminary":true,"votes":2012,"cost":1.35,"latest":{"score":1701,"upper":15,"lower":14,"votes":2012}},
+  {"rank":5,"model":"Gemini 4 Neon","configuration":"Gemini 4 Neon (xHigh)","effort":"xhigh","score":1765,"upper":14,"lower":13,"preliminary":true,"votes":2308,"cost":2.58,"latest":{"score":1765,"upper":14,"lower":13,"votes":2308}},
+  {"rank":1,"model":"Claude Fable 5.2","configuration":"Claude Fable 5.2 (xHigh)","effort":"xhigh","score":1822,"upper":15,"lower":16,"preliminary":false,"votes":2159,"cost":11.86,"latest":{"score":1822,"upper":15,"lower":16,"votes":2159}},
+  {"rank":2,"model":"Claude Opus 5.5","configuration":"Claude Opus 5.5 (Max)","effort":"max","score":1820,"upper":11,"lower":10,"preliminary":false,"votes":5121,"cost":8.98,"latest":{"score":1820,"upper":11,"lower":10,"votes":5121}},
+  {"rank":7,"model":"GPT-6.2 Astra","configuration":"GPT-6.2 Astra (Max)","effort":"max","score":1761,"upper":14,"lower":15,"preliminary":false,"votes":2170,"cost":5.52,"latest":{"score":1761,"upper":14,"lower":15,"votes":2170}},
+  {"rank":3,"model":"Claude Sonnet 5.5","configuration":"Claude Sonnet 5.5 (xHigh)","effort":"xhigh","score":1773,"upper":9,"lower":9,"preliminary":false,"votes":6973,"cost":3.04,"latest":{"score":1773,"upper":9,"lower":9,"votes":6973}},
+  {"rank":8,"model":"GPT-6.2 Sol","configuration":"GPT-6.2 Sol (Max)","effort":"max","score":1755,"upper":14,"lower":14,"preliminary":false,"votes":2336,"cost":1.5,"latest":{"score":1755,"upper":14,"lower":14,"votes":2336}},
+  {"rank":4,"model":"Gemini 4 Carbon","configuration":"Gemini 4 Carbon (High)","effort":"high","score":1769,"upper":15,"lower":15,"preliminary":false,"votes":2091,"cost":1.61,"latest":{"score":1769,"upper":15,"lower":15,"votes":2091}},
+  {"rank":6,"model":"GPT-6 Astra","configuration":"GPT-6 Astra (Max)","effort":"max","score":1764,"upper":8,"lower":8,"preliminary":false,"votes":9541,"cost":9.52,"latest":{"score":1764,"upper":8,"lower":8,"votes":9541}},
+  {"rank":10,"model":"GPT-6.1 Sol","configuration":"GPT-6.1 Sol (Max)","effort":"max","score":1745,"upper":9,"lower":9,"preliminary":false,"votes":6737,"cost":1.83,"latest":{"score":1745,"upper":9,"lower":9,"votes":6737}},
+  {"rank":11,"model":"Claude Fable 5.1","configuration":"Claude Fable 5.1 (Max)","effort":"max","score":1742,"upper":7,"lower":8,"preliminary":false,"votes":10805,"cost":11.56,"latest":{"score":1742,"upper":7,"lower":8,"votes":10805}},
+  {"rank":8,"model":"Muse Wonder Full","configuration":"Muse Wonder Full (Max)","effort":"max","score":1723,"upper":14,"lower":14,"preliminary":false,"votes":2068},
+  {"rank":13,"model":"Claude Sonnet 5.5","configuration":"Claude Sonnet 5.5 (High)","effort":"high","score":1715,"upper":8,"lower":7,"preliminary":false,"votes":9129,"cost":1.29,"latest":{"score":1715,"upper":8,"lower":7,"votes":9129}},
+  {"rank":15,"model":"Claude Opus 5","configuration":"Claude Opus 5 (Max)","effort":"max","score":1692,"upper":6,"lower":7,"preliminary":false,"votes":19435,"cost":4.78,"latest":{"score":1692,"upper":6,"lower":7,"votes":19435}},
+  {"rank":11,"model":"Kimi K3.1 Pro","configuration":"Kimi K3.1 Pro (Max)","effort":"max","score":1687,"upper":10,"lower":10,"preliminary":false,"votes":4977,"cost":0.92},
+  {"rank":18,"model":"Gemini 4 Argon","configuration":"Gemini 4 Argon (High)","effort":"high","score":1682,"upper":9,"lower":9,"preliminary":false,"votes":6227,"cost":1.15,"latest":{"score":1682,"upper":9,"lower":9,"votes":6227}},
+  {"rank":16,"model":"GPT-6.1 Terra","configuration":"GPT-6.1 Terra (Max)","effort":"max","score":1686,"upper":10,"lower":9,"preliminary":false,"votes":5462,"cost":0.7,"latest":{"score":1686,"upper":10,"lower":9,"votes":5462}},
+  {"rank":14,"model":"Qwen3.8-Max (0902)","configuration":"Qwen3.8-Max (0902)","effort":"unreported","score":1676,"upper":6,"lower":6,"preliminary":true,"votes":22099,"cost":1.88},
+  {"rank":15,"model":"GPT-6 Sol","configuration":"GPT-6 Sol (Max)","effort":"max","score":1673,"upper":8,"lower":8,"preliminary":false,"votes":7326,"cost":1.76},
+  {"rank":16,"model":"Qwen3.8-Max","configuration":"Qwen3.8-Max","effort":"unreported","score":1670,"upper":12,"lower":12,"preliminary":true,"votes":3370,"cost":2.3},
+  {"rank":17,"model":"DeepSeek-V4.1-Flash-20261017","configuration":"DeepSeek-V4.1-Flash-20261017 (Max)","effort":"max","score":1664,"upper":7,"lower":7,"preliminary":false,"votes":14108,"cost":0.12},
+  {"rank":18,"model":"Kimi K3","configuration":"Kimi K3 (Max)","effort":"max","score":1658,"upper":6,"lower":6,"preliminary":false,"votes":22448,"cost":1.74},
+  {"rank":24,"model":"Claude Opus 5","configuration":"Claude Opus 5 (High)","effort":"high","score":1656,"upper":6,"lower":5,"preliminary":false,"votes":26727,"cost":2.94,"latest":{"score":1656,"upper":6,"lower":5,"votes":26727}},
+  {"rank":20,"model":"Muse Spark 1.3","configuration":"Muse Spark 1.3 (Max)","effort":"max","score":1655,"upper":7,"lower":7,"preliminary":false,"votes":12177,"cost":0.78},
+  {"rank":21,"model":"Muse Wonder","configuration":"Muse Wonder (Max)","effort":"max","score":1647,"upper":9,"lower":9,"preliminary":false,"votes":5296,"cost":1.6},
+  {"rank":22,"model":"Inkling 2 Small","configuration":"Inkling 2 Small","effort":"unreported","score":1647,"upper":19,"lower":19,"preliminary":true,"votes":990,"cost":0.31},
+  {"rank":23,"model":"Grok 4.7","configuration":"Grok 4.7 (xHigh)","effort":"xhigh","score":1641,"upper":8,"lower":8,"preliminary":false,"votes":8186,"cost":3.72},
+  {"rank":24,"model":"MiMo-V2.6-Flash","configuration":"MiMo-V2.6-Flash","effort":"unreported","score":1638,"upper":8,"lower":8,"preliminary":false,"votes":8944,"cost":0.05},
+  {"rank":25,"model":"Hy4 preview","configuration":"Hy4 preview","effort":"unreported","score":1632,"upper":10,"lower":10,"preliminary":true,"votes":4601,"cost":0.35},
+  {"rank":26,"model":"Claude Fable 5","configuration":"Claude Fable 5 (High)","effort":"high","score":1625,"upper":6,"lower":6,"preliminary":false,"votes":16988,"cost":3.07},
+  {"rank":27,"model":"MiMo-V2.6-Pro","configuration":"MiMo-V2.6-Pro","effort":"unreported","score":1625,"upper":8,"lower":8,"preliminary":false,"votes":8846,"cost":0.1},
+  {"rank":28,"model":"Qwen3.8-Flash-Next","configuration":"Qwen3.8-Flash-Next","effort":"unreported","score":1624,"upper":7,"lower":7,"preliminary":true,"votes":11380,"cost":0.18},
+  {"rank":29,"model":"GLM-5.3","configuration":"GLM-5.3 (Max)","effort":"max","score":1622,"upper":7,"lower":7,"preliminary":false,"votes":12695,"cost":1.38},
+  {"rank":30,"model":"DeepSeek-V4.1-Flash-20260910","configuration":"DeepSeek-V4.1-Flash-20260910 (Max)","effort":"max","score":1621,"upper":11,"lower":11,"preliminary":false,"votes":3402,"cost":0.06},
+  {"rank":31,"model":"Muse Spark 1.3","configuration":"Muse Spark 1.3 (xHigh)","effort":"xhigh","score":1620,"upper":7,"lower":7,"preliminary":false,"votes":11723,"cost":0.48},
+  {"rank":32,"model":"Grok 4.6","configuration":"Grok 4.6 (High)","effort":"high","score":1618,"upper":7,"lower":7,"preliminary":false,"votes":12195,"cost":1.57},
+  {"rank":33,"model":"GPT-5.6 Sol (Codex Harness)","configuration":"GPT-5.6 Sol (xHigh, Codex Harness)","effort":"xhigh","score":1615,"upper":6,"lower":6,"preliminary":false,"votes":18903,"cost":1.47},
+  {"rank":34,"model":"U2 Flash","configuration":"U2 Flash","effort":"unreported","score":1613,"upper":17,"lower":17,"preliminary":false,"votes":1467,"cost":0.11},
+  {"rank":35,"model":"GLM-5.3-Flash","configuration":"GLM-5.3-Flash","effort":"unreported","score":1609,"upper":6,"lower":6,"preliminary":false,"votes":23608,"cost":0.15},
+  {"rank":36,"model":"Muse Ember","configuration":"Muse Ember (Max)","effort":"max","score":1609,"upper":17,"lower":17,"preliminary":true,"votes":1339,"cost":0.03},
+  {"rank":37,"model":"GLM-5.2","configuration":"GLM-5.2 (Max)","effort":"max","score":1608,"upper":6,"lower":6,"preliminary":false,"votes":17925,"cost":0.94},
+  {"rank":44,"model":"Claude Haiku 5.5","configuration":"Claude Haiku 5.5 (High)","effort":"high","score":1595,"upper":7,"lower":8,"preliminary":false,"votes":8776,"cost":0.12,"latest":{"score":1595,"upper":7,"lower":8,"votes":8776}},
+  {"rank":39,"model":"Qwen3.8-27B","configuration":"Qwen3.8-27B","effort":"unreported","score":1590,"upper":6,"lower":6,"preliminary":false,"votes":20860,"cost":0.42},
+  {"rank":40,"model":"Gemini 3.7 Flash","configuration":"Gemini 3.7 Flash (High)","effort":"high","score":1588,"upper":6,"lower":6,"preliminary":true,"votes":14595,"cost":0.7},
+  {"rank":41,"model":"MiniMax-M3.1-Flash","configuration":"MiniMax-M3.1-Flash","effort":"unreported","score":1584,"upper":10,"lower":10,"preliminary":true,"votes":4904,"cost":0.16},
+  {"rank":47,"model":"Gemini 3.8 Flash","configuration":"Gemini 3.8 Flash (High)","effort":"high","score":1584,"upper":7,"lower":6,"preliminary":true,"votes":15356,"cost":0.66,"latest":{"score":1584,"upper":7,"lower":6,"votes":15356}},
+  {"rank":43,"model":"DeepSeek-V4-Flash","configuration":"DeepSeek-V4-Flash (High)","effort":"high","score":1582,"upper":9,"lower":9,"preliminary":false,"votes":4829,"cost":0.12},
+  {"rank":44,"model":"DeepSeek-V4-Pro (20260813)","configuration":"DeepSeek-V4-Pro (High, 20260813)","effort":"high","score":1581,"upper":10,"lower":10,"preliminary":false,"votes":4605,"cost":0.37},
+  {"rank":51,"model":"GPT-6 Luna","configuration":"GPT-6 Luna (Max)","effort":"max","score":1579,"upper":6,"lower":6,"preliminary":false,"votes":32623,"cost":0.06,"latest":{"score":1579,"upper":6,"lower":6,"votes":32623}},
+  {"rank":46,"model":"Step 5 Preview","configuration":"Step 5 Preview (High)","effort":"high","score":1573,"upper":8,"lower":8,"preliminary":false,"votes":7659,"cost":0.86},
+  {"rank":47,"model":"Mistral Large 4","configuration":"Mistral Large 4","effort":"unreported","score":1564,"upper":15,"lower":15,"preliminary":false,"votes":1777,"cost":0.39},
+  {"rank":48,"model":"Claude Opus 4.7","configuration":"Claude Opus 4.7 (High)","effort":"high","score":1557,"upper":6,"lower":6,"preliminary":false,"votes":17603,"cost":1.33},
+  {"rank":49,"model":"Claude Opus 4.8","configuration":"Claude Opus 4.8 (High)","effort":"high","score":1555,"upper":6,"lower":6,"preliminary":false,"votes":18032,"cost":1.7},
+  {"rank":50,"model":"Claude Opus 4.7","configuration":"Claude Opus 4.7","effort":"unreported","score":1555,"upper":6,"lower":6,"preliminary":false,"votes":17929,"cost":1.22},
+  {"rank":51,"model":"Grok 4.5","configuration":"Grok 4.5","effort":"unreported","score":1553,"upper":7,"lower":7,"preliminary":false,"votes":10796,"cost":0.35},
+  {"rank":52,"model":"Claude Opus 4.6","configuration":"Claude Opus 4.6 (High)","effort":"high","score":1547,"upper":6,"lower":6,"preliminary":false,"votes":19052,"cost":1.67},
+  {"rank":53,"model":"Muse Spark 1.1","configuration":"Muse Spark 1.1","effort":"unreported","score":1541,"upper":8,"lower":8,"preliminary":false,"votes":7843,"cost":0.36},
+  {"rank":61,"model":"Claude Sonnet 5","configuration":"Claude Sonnet 5 (High)","effort":"high","score":1539,"upper":6,"lower":5,"preliminary":false,"votes":16656,"cost":1.0,"latest":{"score":1539,"upper":6,"lower":5,"votes":16656}},
+  {"rank":55,"model":"Gemini 3.6 Flash","configuration":"Gemini 3.6 Flash (High)","effort":"high","score":1538,"upper":8,"lower":8,"preliminary":false,"votes":8521,"cost":0.76},
+  {"rank":56,"model":"Claude Opus 4.6","configuration":"Claude Opus 4.6","effort":"unreported","score":1537,"upper":5,"lower":5,"preliminary":false,"votes":20357,"cost":1.58},
+  {"rank":57,"model":"Claude Opus 4.8","configuration":"Claude Opus 4.8","effort":"unreported","score":1536,"upper":6,"lower":6,"preliminary":false,"votes":16963,"cost":1.46},
+  {"rank":58,"model":"Muse Spark 1.2","configuration":"Muse Spark 1.2 (xHigh)","effort":"xhigh","score":1534,"upper":14,"lower":14,"preliminary":false,"votes":2119,"cost":0.37},
+  {"rank":59,"model":"Muse Spark Open","configuration":"Muse Spark Open (Max)","effort":"max","score":1526,"upper":15,"lower":15,"preliminary":false,"votes":1831,"cost":0.15},
+  {"rank":60,"model":"Claude Sonnet 4.6","configuration":"Claude Sonnet 4.6","effort":"unreported","score":1522,"upper":5,"lower":5,"preliminary":false,"votes":22537,"cost":1.08},
+  {"rank":68,"model":"GPT-5.6 Terra (Codex Harness)","configuration":"GPT-5.6 Terra (xHigh, Codex Harness)","effort":"xhigh","score":1520,"upper":7,"lower":6,"preliminary":false,"votes":15347,"cost":0.56,"latest":{"score":1520,"upper":7,"lower":6,"votes":15347},"lineupModel":"GPT-5.6 Terra"},
+  {"rank":69,"model":"GPT-5.6 Luna (Codex Harness)","configuration":"GPT-5.6 Luna (xHigh, Codex Harness)","effort":"xhigh","score":1519,"upper":7,"lower":6,"preliminary":false,"votes":12115,"cost":0.08,"latest":{"score":1519,"upper":7,"lower":6,"votes":12115},"lineupModel":"GPT-5.6 Luna"},
+  {"rank":63,"model":"Seed2.1 Pro Preview","configuration":"Seed2.1 Pro Preview","effort":"unreported","score":1519,"upper":6,"lower":6,"preliminary":false,"votes":17713,"cost":0.33},
+  {"rank":64,"model":"Qwen3.7-Max (20260517)","configuration":"Qwen3.7-Max (20260517)","effort":"unreported","score":1515,"upper":7,"lower":7,"preliminary":false,"votes":8738,"cost":0.54},
+  {"rank":65,"model":"GPT-5.5 (Codex Harness)","configuration":"GPT-5.5 (xHigh, Codex Harness)","effort":"xhigh","score":1512,"upper":6,"lower":6,"preliminary":false,"votes":15379,"cost":1.45},
+  {"rank":66,"model":"Kimi K2.6","configuration":"Kimi K2.6","effort":"unreported","score":1509,"upper":7,"lower":7,"preliminary":false,"votes":10005,"cost":0.24},
+  {"rank":67,"model":"GLM-5.1","configuration":"GLM-5.1","effort":"unreported","score":1508,"upper":7,"lower":7,"preliminary":false,"votes":10531,"cost":0.31},
+  {"rank":68,"model":"gemini-3.5-flash","configuration":"gemini-3.5-flash","effort":"unreported","score":1506,"upper":16,"lower":16,"preliminary":true,"votes":1756,"cost":0.95},
+  {"rank":69,"model":"Hy3","configuration":"Hy3","effort":"unreported","score":1505,"upper":8,"lower":8,"preliminary":false,"votes":7274,"cost":0.04},
+  {"rank":70,"model":"Gemini 3.5 Flash","configuration":"Gemini 3.5 Flash (High)","effort":"high","score":1500,"upper":7,"lower":7,"preliminary":false,"votes":9154,"cost":0.99},
+  {"rank":71,"model":"Claude Opus 4.5 (32K, 20251101)","configuration":"Claude Opus 4.5 (High, 32K, 20251101)","effort":"high","score":1493,"upper":8,"lower":8,"preliminary":false,"votes":10915},
+  {"rank":72,"model":"Gemini 3.5 Flash","configuration":"Gemini 3.5 Flash (Medium)","effort":"medium","score":1490,"upper":7,"lower":7,"preliminary":false,"votes":11900,"cost":0.97},
+  {"rank":73,"model":"GPT-5.5 (Codex Harness)","configuration":"GPT-5.5 (High, Codex Harness)","effort":"high","score":1487,"upper":6,"lower":6,"preliminary":false,"votes":17649,"cost":1.04},
+  {"rank":74,"model":"Spark-X2.6","configuration":"Spark-X2.6","effort":"unreported","score":1485,"upper":19,"lower":19,"preliminary":true,"votes":1183,"cost":0.09},
+  {"rank":75,"model":"MiniMax-M3","configuration":"MiniMax-M3","effort":"unreported","score":1484,"upper":5,"lower":5,"preliminary":false,"votes":21058,"cost":0.11},
+  {"rank":76,"model":"Qwen3.6-Max-Preview","configuration":"Qwen3.6-Max-Preview","effort":"unreported","score":1482,"upper":13,"lower":13,"preliminary":false,"votes":2675,"cost":0.79},
+  {"rank":77,"model":"MiMo-V2.5-Pro","configuration":"MiMo-V2.5-Pro","effort":"unreported","score":1479,"upper":5,"lower":5,"preliminary":false,"votes":22060,"cost":0.07},
+  {"rank":78,"model":"Kimi K2.7 Code","configuration":"Kimi K2.7 Code","effort":"unreported","score":1474,"upper":9,"lower":9,"preliminary":false,"votes":4884,"cost":0.2},
+  {"rank":79,"model":"Claude Opus 4.5 (20251101)","configuration":"Claude Opus 4.5 (20251101)","effort":"unreported","score":1469,"upper":7,"lower":7,"preliminary":false,"votes":13292},
+  {"rank":80,"model":"DeepSeek-V4-Pro Preview","configuration":"DeepSeek-V4-Pro Preview (High)","effort":"high","score":1463,"upper":6,"lower":6,"preliminary":false,"votes":12944,"cost":0.06},
+  {"rank":81,"model":"GPT-5.4 (Codex Harness)","configuration":"GPT-5.4 (High, Codex Harness)","effort":"high","score":1462,"upper":19,"lower":19,"preliminary":false,"votes":1337},
+  {"rank":82,"model":"Qwen3.6-Plus","configuration":"Qwen3.6-Plus","effort":"unreported","score":1461,"upper":6,"lower":6,"preliminary":false,"votes":18265,"cost":0.37},
+  {"rank":83,"model":"GPT-5.5 (Codex Harness)","configuration":"GPT-5.5 (Codex Harness)","effort":"unreported","score":1455,"upper":6,"lower":6,"preliminary":false,"votes":15610,"cost":0.65},
+  {"rank":84,"model":"DeepSeek-V4-Pro","configuration":"DeepSeek-V4-Pro","effort":"unreported","score":1448,"upper":6,"lower":6,"preliminary":false,"votes":13770,"cost":0.05},
+  {"rank":92,"model":"Gemini 3.1 Pro Preview","configuration":"Gemini 3.1 Pro Preview","effort":"unreported","score":1446,"upper":6,"lower":5,"preliminary":false,"votes":23798,"cost":0.5,"latest":{"score":1446,"upper":6,"lower":5,"votes":23798},"lineupModel":"Gemini 3.1 Pro"},
+  {"rank":86,"model":"GPT-5.4 (Codex Harness)","configuration":"GPT-5.4 (Medium, Codex Harness)","effort":"medium","score":1442,"upper":18,"lower":18,"preliminary":false,"votes":1363},
+  {"rank":87,"model":"Gemini 3 Pro","configuration":"Gemini 3 Pro","effort":"unreported","score":1441,"upper":9,"lower":9,"preliminary":false,"votes":13925},
+  {"rank":88,"model":"Gemini 3 Flash","configuration":"Gemini 3 Flash","effort":"unreported","score":1440,"upper":9,"lower":9,"preliminary":false,"votes":10779},
+  {"rank":89,"model":"MiMo-V2.5","configuration":"MiMo-V2.5","effort":"unreported","score":1438,"upper":6,"lower":6,"preliminary":false,"votes":14633,"cost":0.03},
+  {"rank":90,"model":"Beam 1.0 501B A23B","configuration":"Beam 1.0 501B A23B","effort":"unreported","score":1437,"upper":14,"lower":14,"preliminary":false,"votes":2513},
+  {"rank":91,"model":"Kimi K2.5","configuration":"Kimi K2.5 (Thinking)","effort":"thinking","score":1436,"upper":5,"lower":5,"preliminary":false,"votes":19785,"cost":0.08},
+  {"rank":92,"model":"GLM-5","configuration":"GLM-5","effort":"unreported","score":1435,"upper":8,"lower":8,"preliminary":false,"votes":7413},
+  {"rank":93,"model":"GLM-4.7","configuration":"GLM-4.7","effort":"unreported","score":1435,"upper":12,"lower":12,"preliminary":false,"votes":3968},
+  {"rank":94,"model":"MiMo-V2-Pro","configuration":"MiMo-V2-Pro","effort":"unreported","score":1434,"upper":8,"lower":8,"preliminary":false,"votes":7177,"cost":0.11},
+  {"rank":95,"model":"Gemini 3.5 Flash-Lite","configuration":"Gemini 3.5 Flash-Lite","effort":"unreported","score":1432,"upper":41,"lower":41,"preliminary":false,"votes":231,"cost":0.18},
+  {"rank":96,"model":"DeepSeek-V4-Flash Preview","configuration":"DeepSeek-V4-Flash Preview (High)","effort":"high","score":1431,"upper":7,"lower":7,"preliminary":false,"votes":9976,"cost":0.04},
+  {"rank":97,"model":"GPT-5.2","configuration":"GPT-5.2","effort":"unreported","score":1421,"upper":23,"lower":23,"preliminary":false,"votes":1058},
+  {"rank":98,"model":"GPT-5","configuration":"GPT-5 (Medium)","effort":"medium","score":1417,"upper":16,"lower":16,"preliminary":false,"votes":3026},
+  {"rank":99,"model":"Inkling","configuration":"Inkling","effort":"unreported","score":1414,"upper":6,"lower":6,"preliminary":false,"votes":17174,"cost":0.28},
+  {"rank":100,"model":"Inkling-Small","configuration":"Inkling-Small","effort":"unreported","score":1408,"upper":9,"lower":9,"preliminary":false,"votes":5219,"cost":0.09},
+  {"rank":101,"model":"GPT-5.3-Codex (Codex Harness)","configuration":"GPT-5.3-Codex (Codex Harness)","effort":"unreported","score":1406,"upper":14,"lower":14,"preliminary":false,"votes":2629},
+  {"rank":102,"model":"Kimi K2.5 (Instant)","configuration":"Kimi K2.5 (Instant)","effort":"unreported","score":1405,"upper":12,"lower":12,"preliminary":false,"votes":3242},
+  {"rank":103,"model":"NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)","configuration":"NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)","effort":"unreported","score":1401,"upper":11,"lower":11,"preliminary":false,"votes":5127},
+  {"rank":104,"model":"Qwen3.5-397B-A17B","configuration":"Qwen3.5-397B-A17B","effort":"unreported","score":1400,"upper":5,"lower":5,"preliminary":false,"votes":20848,"cost":0.19},
+  {"rank":105,"model":"GPT-5.4","configuration":"GPT-5.4","effort":"unreported","score":1400,"upper":10,"lower":10,"preliminary":false,"votes":4651},
+  {"rank":106,"model":"GLM-5V-Turbo","configuration":"GLM-5V-Turbo","effort":"unreported","score":1399,"upper":13,"lower":13,"preliminary":false,"votes":2371,"cost":0.0032},
+  {"rank":107,"model":"GPT-5.4 mini","configuration":"GPT-5.4 mini (High)","effort":"high","score":1398,"upper":7,"lower":7,"preliminary":false,"votes":11815,"cost":0.23},
+  {"rank":108,"model":"MiniMax-M2.7","configuration":"MiniMax-M2.7","effort":"unreported","score":1398,"upper":6,"lower":6,"preliminary":false,"votes":15724,"cost":0.06},
+  {"rank":109,"model":"GPT-5.1","configuration":"GPT-5.1 (Medium)","effort":"medium","score":1397,"upper":12,"lower":12,"preliminary":false,"votes":4851},
+  {"rank":110,"model":"Claude Sonnet 4.5 (32K, 20250929)","configuration":"Claude Sonnet 4.5 (High, 32K, 20250929)","effort":"high","score":1393,"upper":8,"lower":8,"preliminary":false,"votes":13079},
+  {"rank":111,"model":"Claude Opus 4.1 (20250805)","configuration":"Claude Opus 4.1 (20250805)","effort":"unreported","score":1389,"upper":11,"lower":11,"preliminary":false,"votes":6802},
+  {"rank":112,"model":"MiniMax-M2.5","configuration":"MiniMax-M2.5","effort":"unreported","score":1386,"upper":8,"lower":8,"preliminary":false,"votes":7565},
+  {"rank":113,"model":"Claude Sonnet 4.5 (20250929)","configuration":"Claude Sonnet 4.5 (20250929)","effort":"unreported","score":1385,"upper":7,"lower":7,"preliminary":false,"votes":15522},
+  {"rank":114,"model":"MiniMax-M2.1 Preview","configuration":"MiniMax-M2.1 Preview","effort":"unreported","score":1384,"upper":10,"lower":10,"preliminary":false,"votes":7573},
+  {"rank":115,"model":"Gemini 3 Flash (Minimal)","configuration":"Gemini 3 Flash (Minimal)","effort":"unreported","score":1384,"upper":5,"lower":5,"preliminary":false,"votes":21943,"cost":0.07},
+  {"rank":116,"model":"Grok 4.20 Beta (0309)","configuration":"Grok 4.20 Beta (Reasoning, 0309)","effort":"reasoning","score":1376,"upper":6,"lower":6,"preliminary":false,"votes":15273,"cost":0.19},
+  {"rank":117,"model":"GPT-5.3-Codex (Codex Harness)","configuration":"GPT-5.3-Codex (Codex Harness)","effort":"unreported","score":1371,"upper":11,"lower":11,"preliminary":false,"votes":3626},
+  {"rank":118,"model":"Gemma 4 31B","configuration":"Gemma 4 31B","effort":"unreported","score":1370,"upper":6,"lower":6,"preliminary":false,"votes":16496,"cost":0.0075},
+  {"rank":119,"model":"Solar Pro 4","configuration":"Solar Pro 4","effort":"unreported","score":1369,"upper":10,"lower":10,"preliminary":false,"votes":4502,"cost":0.09},
+  {"rank":120,"model":"DeepSeek-V3.2","configuration":"DeepSeek-V3.2 (Thinking)","effort":"thinking","score":1362,"upper":9,"lower":9,"preliminary":false,"votes":6850},
+  {"rank":121,"model":"Qwen3.5-122B-A10B","configuration":"Qwen3.5-122B-A10B","effort":"unreported","score":1360,"upper":8,"lower":8,"preliminary":false,"votes":8179,"cost":0.09},
+  {"rank":122,"model":"Gemma 4 26B A4B","configuration":"Gemma 4 26B A4B","effort":"unreported","score":1359,"upper":17,"lower":17,"preliminary":false,"votes":1491,"cost":0.0086},
+  {"rank":123,"model":"Hy3 preview","configuration":"Hy3 preview","effort":"unreported","score":1358,"upper":17,"lower":17,"preliminary":false,"votes":1426,"cost":0.07},
+  {"rank":124,"model":"Qwen3.5-27B","configuration":"Qwen3.5-27B","effort":"unreported","score":1357,"upper":8,"lower":8,"preliminary":false,"votes":7737,"cost":0.08},
+  {"rank":125,"model":"Grok 4.3","configuration":"Grok 4.3","effort":"unreported","score":1357,"upper":6,"lower":6,"preliminary":false,"votes":14690,"cost":0.08},
+  {"rank":126,"model":"Muse Glimmer","configuration":"Muse Glimmer","effort":"unreported","score":1354,"upper":16,"lower":16,"preliminary":false,"votes":1628},
+  {"rank":127,"model":"Laguna M.1","configuration":"Laguna M.1","effort":"unreported","score":1350,"upper":9,"lower":9,"preliminary":false,"votes":5312,"cost":0.15},
+  {"rank":128,"model":"GLM-4.6","configuration":"GLM-4.6","effort":"unreported","score":1343,"upper":11,"lower":11,"preliminary":false,"votes":6660},
+  {"rank":129,"model":"GPT-5.1","configuration":"GPT-5.1","effort":"unreported","score":1342,"upper":9,"lower":9,"preliminary":false,"votes":10585},
+  {"rank":130,"model":"GPT-5.2-Codex","configuration":"GPT-5.2-Codex","effort":"unreported","score":1339,"upper":9,"lower":9,"preliminary":false,"votes":6659},
+  {"rank":131,"model":"GPT-5.1-Codex","configuration":"GPT-5.1-Codex","effort":"unreported","score":1338,"upper":12,"lower":12,"preliminary":false,"votes":4932},
+  {"rank":132,"model":"MiMo-V2-Flash","configuration":"MiMo-V2-Flash (Non-Thinking)","effort":"non-thinking","score":1331,"upper":10,"lower":10,"preliminary":false,"votes":5637},
+  {"rank":139,"model":"Claude Haiku 4.5 (20251001)","configuration":"Claude Haiku 4.5 (20251001)","effort":"unreported","score":1330,"upper":5,"lower":5,"preliminary":false,"votes":28706,"cost":0.31,"latest":{"score":1330,"upper":5,"lower":5,"votes":28706},"lineupModel":"Claude Haiku 4.5"},
+  {"rank":134,"model":"DeepSeek-V3.2","configuration":"DeepSeek-V3.2","effort":"unreported","score":1326,"upper":8,"lower":8,"preliminary":false,"votes":9294},
+  {"rank":135,"model":"Kimi K2 Thinking Turbo","configuration":"Kimi K2 Thinking Turbo","effort":"thinking","score":1321,"upper":8,"lower":8,"preliminary":false,"votes":12944},
+  {"rank":136,"model":"Laguna XS.2","configuration":"Laguna XS.2","effort":"unreported","score":1303,"upper":11,"lower":11,"preliminary":false,"votes":4166,"cost":0.07},
+  {"rank":137,"model":"MiniMax-M2","configuration":"MiniMax-M2","effort":"unreported","score":1299,"upper":11,"lower":11,"preliminary":false,"votes":6584},
+  {"rank":138,"model":"MiMo-V2-Flash","configuration":"MiMo-V2-Flash (Thinking)","effort":"thinking","score":1292,"upper":17,"lower":17,"preliminary":false,"votes":1666},
+  {"rank":139,"model":"Qwen3-Coder-480B-A35B-Instruct","configuration":"Qwen3-Coder-480B-A35B-Instruct","effort":"unreported","score":1275,"upper":8,"lower":8,"preliminary":false,"votes":12556},
+  {"rank":140,"model":"DeepSeek-V3.2-Exp","configuration":"DeepSeek-V3.2-Exp","effort":"unreported","score":1271,"upper":14,"lower":14,"preliminary":false,"votes":3892},
+  {"rank":141,"model":"Mistral Medium 3.5","configuration":"Mistral Medium 3.5","effort":"unreported","score":1263,"upper":15,"lower":15,"preliminary":false,"votes":2277,"cost":0.14},
+  {"rank":142,"model":"KAT-Coder-Pro V1","configuration":"KAT-Coder-Pro V1","effort":"unreported","score":1258,"upper":20,"lower":20,"preliminary":false,"votes":1491},
+  {"rank":143,"model":"Gemini 3.1 Flash-Lite Preview","configuration":"Gemini 3.1 Flash-Lite Preview","effort":"unreported","score":1256,"upper":7,"lower":7,"preliminary":false,"votes":14244,"cost":0.02},
+  {"rank":144,"model":"Qwen3.5-35B-A3B","configuration":"Qwen3.5-35B-A3B","effort":"unreported","score":1253,"upper":17,"lower":17,"preliminary":false,"votes":1612},
+  {"rank":145,"model":"GPT-5.1-Codex-Mini","configuration":"GPT-5.1-Codex-Mini","effort":"unreported","score":1245,"upper":22,"lower":22,"preliminary":false,"votes":1122},
+  {"rank":146,"model":"Qwen3.5-Flash","configuration":"Qwen3.5-Flash","effort":"unreported","score":1243,"upper":20,"lower":20,"preliminary":false,"votes":1321},
+  {"rank":147,"model":"Grok 4.1 Fast","configuration":"Grok 4.1 Fast (Reasoning)","effort":"reasoning","score":1242,"upper":11,"lower":11,"preliminary":false,"votes":5425},
+  {"rank":148,"model":"Trinity Large Thinking","configuration":"Trinity Large Thinking","effort":"thinking","score":1236,"upper":20,"lower":20,"preliminary":false,"votes":1349,"cost":0.07},
+  {"rank":149,"model":"Mistral Large 3","configuration":"Mistral Large 3","effort":"unreported","score":1232,"upper":26,"lower":26,"preliminary":false,"votes":815},
+  {"rank":150,"model":"Gemini 2.5 Pro","configuration":"Gemini 2.5 Pro","effort":"unreported","score":1228,"upper":16,"lower":16,"preliminary":false,"votes":2663},
+  {"rank":151,"model":"Grok 4.1","configuration":"Grok 4.1 (Thinking)","effort":"thinking","score":1216,"upper":25,"lower":25,"preliminary":false,"votes":954},
+  {"rank":152,"model":"Devstral 2","configuration":"Devstral 2","effort":"unreported","score":1196,"upper":21,"lower":21,"preliminary":false,"votes":1171},
+  {"rank":153,"model":"Granite 4.1 8B","configuration":"Granite 4.1 8B","effort":"unreported","score":1193,"upper":19,"lower":19,"preliminary":false,"votes":1749,"cost":0.0027},
+  {"rank":154,"model":"Mercury 2","configuration":"Mercury 2","effort":"unreported","score":1171,"upper":25,"lower":25,"preliminary":false,"votes":937},
+  {"rank":155,"model":"Grok Code Fast 1","configuration":"Grok Code Fast 1","effort":"unreported","score":1165,"upper":29,"lower":29,"preliminary":false,"votes":766},
+  {"rank":156,"model":"Grok 4 Fast","configuration":"Grok 4 Fast (Reasoning)","effort":"reasoning","score":1163,"upper":28,"lower":28,"preliminary":false,"votes":705},
+  {"rank":157,"model":"Devstral Medium (2507)","configuration":"Devstral Medium (2507)","effort":"unreported","score":1070,"upper":31,"lower":31,"preliminary":false,"votes":832},
+];
+
+</script>
+<script>
+
+// AA snapshots use the values backing the published leaderboards.
+const datasets = {
+  "intelligence": {
+    "name": "AA Intelligence",
+    "title": "Intelligence vs. cost",
+    "chartNote": "Intelligence Index v5.0.2 · checked Nov 28, 2026 · AA prices Gemini 4 Carbon and Argon at Google's Dec 1 rates ($4 / $20 per 1M tokens)",
+    "url": "https://artificialanalysis.ai/leaderboards/models",
+    "unit": "Index score",
+    "cost": "per index task",
+    "data": [
+      ["Claude Fable 5.2", "Anthropic", "max", 64.7656159586463, 26.53855780398091, true],
+      ["Claude Fable 5.2", "Anthropic", "xhigh", 62.2167392403357, 14.828587632511116, true],
+      ["Claude Fable 5.2", "Anthropic", "high", 61.8723835945334, 9.078414777860381, true],
+      ["Claude Fable 5.2", "Anthropic", "medium", 56.3220356596468, 3.8026050641787634, true],
+      ["Claude Fable 5.2", "Anthropic", "low", 53.8923138799182, 3.097241904274546, true],
+      ["Claude Opus 5.5", "Anthropic", "max", 59.1249717392035, 10.036409719512749, true],
+      ["Claude Opus 5.5", "Anthropic", "xhigh", 57.5154105625052, 6.047194490848774, true],
+      ["Claude Opus 5.5", "Anthropic", "high", 51.7854907722244, 3.4646622820973185, true],
+      ["Claude Opus 5.5", "Anthropic", "medium", 48.2586075465741, 2.4510894376611723, true],
+      ["Claude Opus 5.5", "Anthropic", "low", 34.752785007759, 0.9755293224458845, true],
+      ["Claude Sonnet 5.5", "Anthropic", "max", 54.7282014953324, 10.020621343395753, true],
+      ["Claude Sonnet 5.5", "Anthropic", "xhigh", 49.8735277282191, 4.091984916321919, true],
+      ["Claude Sonnet 5.5", "Anthropic", "high", 41.4835446931087, 1.6361294399784785, true],
+      ["Claude Sonnet 5.5", "Anthropic", "medium", 30.8700572653482, 0.7806560352024481, true],
+      ["Claude Sonnet 5.5", "Anthropic", "low", 25.599199499284, 0.5113424463897498, true],
+      ["Claude Haiku 5.5", "Anthropic", "max", 36.5350486385192, 0.41100741536816304, false],
+      ["Claude Haiku 5.5", "Anthropic", "xhigh", 34.5882708981578, 0.24836110126596478, false],
+      ["Claude Haiku 5.5", "Anthropic", "high", 29.9753255687531, 0.15856031956679498, false],
+      ["Claude Haiku 5.5", "Anthropic", "medium", 24.6013254343023, 0.0917645584066771, false],
+      ["Claude Haiku 5.5", "Anthropic", "low", 18.6180055310996, 0.043757686381988486, false],
+      ["GPT-6.2 Astra", "OpenAI", "max", 62.189304109902, 3.9979061566801852, false],
+      ["GPT-6.2 Astra", "OpenAI", "xhigh", 61.762252739159, 2.5211433764120375, false],
+      ["GPT-6.2 Astra", "OpenAI", "high", 60.2902482358449, 2.073874957362806, false],
+      ["GPT-6.2 Astra", "OpenAI", "medium", 57.0491302643707, 1.6176877362867854, false],
+      ["GPT-6.2 Astra", "OpenAI", "low", 45.6504174923967, 0.661705400010306, false],
+      ["GPT-6.2 Sol", "OpenAI", "max", 57.2576209885477, 1.014379970300768, false],
+      ["GPT-6.2 Sol", "OpenAI", "xhigh", 55.6340966236337, 0.6479676730055945, false],
+      ["GPT-6.2 Sol", "OpenAI", "high", 54.8393607736891, 0.563644652221075, false],
+      ["GPT-6.2 Sol", "OpenAI", "medium", 52.4252053351351, 0.40605590960076604, false],
+      ["GPT-6.2 Sol", "OpenAI", "low", 40.552508943285, 0.18358471526572703, false],
+      ["GPT-6.1 Terra", "OpenAI", "max", 51.3907865344692, 0.961108031081634, false],
+      ["GPT-6.1 Terra", "OpenAI", "xhigh", 45.250051789066, 0.40068900166662513, false],
+      ["GPT-6.1 Terra", "OpenAI", "high", 42.5354609722664, 0.2592796466169722, false],
+      ["GPT-6.1 Terra", "OpenAI", "medium", 38.1147026172924, 0.16880458238389412, false],
+      ["GPT-6.1 Terra", "OpenAI", "low", 29.4169280792131, 0.07133756205169729, false],
+      ["GPT-6.1 Terra", "OpenAI", "non-reasoning", 30.465393816852, 0.22589585897456366, false],
+      ["GPT-6 Luna", "OpenAI", "max", 27.8552004938153, 0.15195575732105837, false],
+      ["GPT-6 Luna", "OpenAI", "xhigh", 23.4508728089378, 0.10409320921120957, false],
+      ["GPT-6 Luna", "OpenAI", "high", 21.4795221369633, 0.07294776473194697, false],
+      ["GPT-6 Luna", "OpenAI", "medium", 18.4542156192416, 0.042201836106537785, false],
+      ["GPT-6 Luna", "OpenAI", "low", 9.66610812336462, 0.005115255188520391, false],
+      ["GPT-6 Luna", "OpenAI", "non-reasoning", 9.44244373619813, 0.07141741932294249, false],
+      ["GPT-6 Astra", "OpenAI", "max", 56.8538559596797, 6.244666943602518, false],
+      ["GPT-6 Astra", "OpenAI", "xhigh", 55.3562519074731, 3.6589264906126227, false],
+      ["GPT-6 Astra", "OpenAI", "high", 54.900343373011, 3.2385719685518306, false],
+      ["GPT-6.1 Sol", "OpenAI", "max", 54.6592388643199, 1.2720632679446995, false],
+      ["GPT-6.1 Sol", "OpenAI", "xhigh", 52.407714202786, 0.7639949356156494, false],
+      ["GPT-6 Astra", "OpenAI", "medium", 51.7063545379264, 2.732438933013427, false],
+      ["GPT-6.1 Sol", "OpenAI", "high", 50.2786181431485, 0.5909853515780825, false],
+      ["GPT-6.1 Sol", "OpenAI", "medium", 46.3468797067114, 0.3593898648025732, false],
+      ["GPT-6 Astra", "OpenAI", "low", 43.4864974743676, 1.4237229635663595, false],
+      ["GPT-6.1 Sol", "OpenAI", "low", 34.8029244314559, 0.16147357831822573, false],
+      ["GPT-5.6 Terra", "OpenAI", "max", 32.242346264636, 3.734901899414753, false],
+      ["GPT-5.6 Luna", "OpenAI", "max", 23.7902433286348, 0.3312633263840317, false],
+      ["Claude Fable 5.1", "Anthropic", "xhigh", 50.0408215056713, 10.847474706140272, true],
+      ["Claude Fable 5.1", "Anthropic", "max", 49.2782199915657, 12.993997201178466, true],
+      ["Claude Fable 5.1", "Anthropic", "high", 47.174988245604, 7.539956160226559, true],
+      ["Claude Opus 5", "Anthropic", "max", 44.1646231569372, 11.821495652976125, false],
+      ["Claude Fable 5.1", "Anthropic", "medium", 43.222102878789, 5.564264690221474, true],
+      ["Claude Fable 5.1", "Anthropic", "low", 38.683648810734, 4.471135894646431, true],
+      ["Claude Haiku 4.5", "Anthropic", "reasoning", 7.43033851624488, 0.5317769104171033, false],
+      ["Gemini 4 Neon", "Google", "xhigh", 61.5497642907825, 6.444838101104699, false],
+      ["Gemini 4 Carbon", "Google", "high", 60.1267489305361, 7.755545745286556, false],
+      ["Gemini 4 Neon", "Google", "high", 59.8209643895434, 3.7427499092845027, false],
+      ["Gemini 4 Carbon", "Google", "medium", 58.3597925032889, 6.585776867225546, false],
+      ["Gemini 4 Neon", "Google", "medium", 54.91279955124, 1.9045555241044152, false],
+      ["Gemini 4 Carbon", "Google", "low", 54.1701063997873, 7.186577262951972, false],
+      ["Gemini 4 Hydrogen", "Google", "xhigh", 54.0707438832693, 3.1601590757006157, false],
+      ["Gemini 4 Hydrogen", "Google", "high", 50.9891028971506, 1.8733140062520008, false],
+      ["Gemini 4 Argon", "Google", "high", 50.513203691549, 7.061649020760525, false],
+      ["Gemini 4 Argon", "Google", "medium", 47.7050699299147, 8.629243138175465, false],
+      ["Gemini 4 Neon", "Google", "low", 44.0831506204565, 0.8818959310856311, false],
+      ["Gemini 4 Hydrogen", "Google", "medium", 41.1319465982478, 0.7979866055252406, false],
+      ["Gemini 4 Hydrogen", "Google", "low", 26.8936694361562, 0.36737118527242985, false]
+    ]
+  },
+  "tone": {
+    "name": "ToneBench",
+    "title": "Writing quality vs. cost",
+    "chartNote": "Dec 4, 2026",
+    "url": "https://benchmark.towardsai.com/models/",
+    "unit": "Writing score",
+    "cost": "per script",
+    "data": [
+      ["Claude Fable 5.2", "Anthropic", "max", 84.8, 5.35, false],
+      ["Claude Fable 5.2", "Anthropic", "xhigh", 84.5, 2.0, false],
+      ["Claude Fable 5.2", "Anthropic", "high", 84.3, 1.22, false],
+      ["Claude Fable 5.2", "Anthropic", "medium", 84.0, 0.508, false],
+      ["Claude Fable 5.2", "Anthropic", "low", 83.8, 0.459, false],
+      ["Claude Opus 5.5", "Anthropic", "max", 84.3, 4.61, false],
+      ["Claude Opus 5.5", "Anthropic", "xhigh", 84.0, 0.939, false],
+      ["Claude Opus 5.5", "Anthropic", "high", 83.5, 0.325, false],
+      ["Claude Opus 5.5", "Anthropic", "medium", 82.2, 0.213, false],
+      ["Claude Opus 5.5", "Anthropic", "low", 81.5, 0.148, false],
+      ["Claude Sonnet 5.5", "Anthropic", "max", 83.8, 3.61, false],
+      ["Claude Sonnet 5.5", "Anthropic", "xhigh", 83.4, 0.358, false],
+      ["Claude Sonnet 5.5", "Anthropic", "high", 82.4, 0.104, false],
+      ["Claude Sonnet 5.5", "Anthropic", "medium", 81.3, 0.072, false],
+      ["Claude Sonnet 5.5", "Anthropic", "low", 80.9, 0.067, false],
+      ["Claude Haiku 5.5", "Anthropic", "max", 81.7, 0.123, false],
+      ["Claude Haiku 5.5", "Anthropic", "xhigh", 81.0, 0.02, false],
+      ["Claude Haiku 5.5", "Anthropic", "high", 78.3, 0.0071, false],
+      ["Claude Haiku 5.5", "Anthropic", "medium", 76.6, 0.0038, false],
+      ["Claude Haiku 5.5", "Anthropic", "low", 72.2, 0.003, false],
+      ["GPT-6 Astra", "OpenAI", "max", 80.8, 1.06, false],
+      ["GPT-6 Astra", "OpenAI", "medium", 80.8, 0.265, false],
+      ["GPT-6.1 Sol", "OpenAI", "max", 81.3, 0.226, false],
+      ["GPT-6.1 Sol", "OpenAI", "xhigh", 81.1, 0.175, false],
+      ["GPT-6.1 Sol", "OpenAI", "high", 80.5, 0.067, false],
+      ["GPT-6.1 Sol", "OpenAI", "medium", 81.1, 0.053, false],
+      ["GPT-6.1 Sol", "OpenAI", "low", 81.3, 0.052, false],
+      ["GPT-6.1 Terra", "OpenAI", "max", 82.0, 0.071, false],
+      ["GPT-6.1 Terra", "OpenAI", "xhigh", 81.7, 0.028, false],
+      ["GPT-6.1 Terra", "OpenAI", "high", 81.9, 0.027, false],
+      ["GPT-6.1 Terra", "OpenAI", "medium", 81.8, 0.027, false],
+      ["GPT-6.1 Terra", "OpenAI", "low", 81.8, 0.027, false],
+      ["GPT-6 Luna", "OpenAI", "max", 80.0, 0.0049, false],
+      ["GPT-6 Luna", "OpenAI", "high", 79.9, 0.003, false],
+      ["GPT-6 Luna", "OpenAI", "medium", 79.6, 0.0027, false],
+      ["Claude Fable 5.1", "Anthropic", "max", 80.2, 4.54, false],
+      ["Claude Fable 5.1", "Anthropic", "high", 81.2, 0.65, false],
+      ["Claude Opus 5", "Anthropic", "max", 81.5, 0.599, false],
+      ["Claude Opus 5", "Anthropic", "high", 80.7, 0.231, false],
+      ["GPT-5.6 Terra", "OpenAI", "ultra", 81.0, 0.272, false],
+      ["GPT-5.6 Terra", "OpenAI", "medium", 81.7, 0.062, false],
+      ["Claude Sonnet 5", "Anthropic", "max", 78.8, 1.19, false],
+      ["GPT-5.6 Luna", "OpenAI", "ultra", 80.2, 0.026, false],
+      ["Claude Sonnet 5", "Anthropic", "high", 77.4, 0.107, false],
+      ["GPT-5.6 Luna", "OpenAI", "medium", 78.4, 0.0066, false],
+      ["Claude Haiku 4.5", "Anthropic", "extended thinking", 69.4, 0.079, false],
+      ["Gemini 4 Carbon", "Google", "high", 79.9, 0.619, false],
+      ["Gemini 4 Carbon", "Google", "medium", 78.3, 0.155, false],
+      ["Gemini 4 Carbon", "Google", "low", 77.2, 0.062, false],
+      ["Gemini 4 Argon", "Google", "high", 77.0, 0.225, false],
+      ["Gemini 4 Argon", "Google", "non-thinking", 76.1, 0.063, false],
+      ["Gemini 3.8 Flash", "Google", "high", 73.7, 0.095, false],
+      ["Gemini 3.8 Flash", "Google", "medium", 71.0, 0.036, false],
+      ["Gemini 3.1 Pro", "Google", "high", 74.8, 0.155, false],
+      ["Gemini 3.1 Pro", "Google", "low", 74.1, 0.108, false],
+      ["GPT-6.2 Astra", "OpenAI", "max", 83.3, 1.27, false],
+      ["GPT-6.2 Astra", "OpenAI", "medium", 83.2, 0.207, false],
+      ["GPT-6.2 Sol", "OpenAI", "high", 83.2, 0.073, false],
+      ["GPT-6.2 Sol", "OpenAI", "low", 83.5, 0.053, false],
+      ["GPT-6.2 Sol", "OpenAI", "max", 83.0, 0.274, false],
+      ["GPT-6.2 Sol", "OpenAI", "medium", 83.4, 0.057, false],
+      ["GPT-6.2 Sol", "OpenAI", "xhigh", 83.0, 0.099, false],
+      ["Gemini 4 Hydrogen", "Google", "high", 80.7, 0.199, false],
+      ["Gemini 4 Hydrogen", "Google", "low", 80.5, 0.052, false],
+      ["Gemini 4 Hydrogen", "Google", "medium", 80.3, 0.077, false],
+      ["Gemini 4 Neon", "Google", "high", 78.5, 0.337, false],
+      ["Gemini 4 Neon", "Google", "low", 79.8, 0.125, false],
+      ["Gemini 4 Neon", "Google", "medium", 78.2, 0.18, false],
+    ]
+  },
+  "video": {
+    "name": "Code2Video-AA",
+    "title": "Video creation vs. cost",
+    "url": "https://artificialanalysis.ai/evaluations/code2video-aa",
+    "unit": "Elo",
+    "cost": "per video task",
+    "data": [
+      ["Claude Opus 5.5", "Anthropic", "max", 1535.57, 3.078267263157895, true],
+      ["Claude Sonnet 5.5", "Anthropic", "max", 1443.33, 1.7805333333333333, true],
+      ["Claude Haiku 5.5", "Anthropic", "max", 1192.35, 0.08256861140350877, false],
+      ["GPT-6 Astra", "OpenAI", "max", 1426.78, 1.6207881578947367, false],
+      ["GPT-6.1 Sol", "OpenAI", "max", 1369.3, 0.314760701754386, false],
+      ["GPT-6 Luna", "OpenAI", "max", 1029.65, 0.023674758771929826, false],
+      ["Claude Fable 5.1", "Anthropic", "max", 1324.83, 3.8861188596491227, true],
+      ["Gemini 4 Argon", "Google", "high", 1259.4, 0.5323011578947369, false],
+      ["Gemini 3.8 Flash", "Google", "high", 899.09, 0.124055875, false]
+    ]
+  },
+  "three": {
+    "name": "AA-3D",
+    "title": "3D creation vs. cost",
+    "chartNote": "AA-3D v1.0 · Nov 18, 2026",
+    "url": "https://artificialanalysis.ai/evaluations/aa-3d",
+    "unit": "Elo",
+    "cost": "per scene",
+    "data": [
+      // AA-3D applies its cache-hit rate and standard token prices over 55 scenes.
+      ["GPT-6.2 Astra", "OpenAI", "max", 1317.6168, 15.285260659304333, false],
+      ["Claude Fable 5.2", "Anthropic", "max", 1271.4151, 28.15958947324209, true],
+      ["GPT-6.2 Sol", "OpenAI", "max", 1259.2763, 3.7684578650082727, false],
+      ["Claude Sonnet 5.5", "Anthropic", "max", 1203.6913, 14.632803944179674, true],
+      ["Claude Opus 5.5", "Anthropic", "max", 1202.4312, 20.498716519934593, true],
+      ["GPT-6 Luna", "OpenAI", "max", 1000, 0.2006722865277935, false],
+      ["Claude Haiku 5.5", "Anthropic", "max", 998.1405, 0.4886251369161511, false],
+      ["GPT-6 Astra", "OpenAI", "max", 1168.398, 18.111677806197182, false],
+      ["GPT-6.1 Sol", "OpenAI", "max", 1121.0821, 3.505173715699014, false],
+      ["Claude Fable 5.1", "Anthropic", "max", 1139.1004, 31.501372724815873, true],
+      ["Gemini 4 Neon", "Google", "xhigh", 1246.4944, 6.642247401817355, false],
+      ["Gemini 4 Carbon", "Google", "high", 1200.2982, 7.971647530047295, false],
+      ["Gemini 4 Hydrogen", "Google", "xhigh", 1196.0114, 3.51407479273091, false],
+      ["Gemini 4 Argon", "Google", "high", 1146.6893, 5.906064546212026, false],
+      ["Gemini 3.8 Flash", "Google", "high", 974.1137, 3.4114397493339923, false]
+    ]
+  }
+};
+const effortLabels = {
+  none: 'None', 'non-reasoning': 'Non-reasoning', 'non-thinking': 'Non-thinking',
+  low: 'Low', medium: 'Medium', high: 'High', xhigh: 'Extra high', max: 'Max',
+  ultra: 'Ultra', thinking: 'Thinking', reasoning: 'Reasoning',
+  'extended thinking': 'Extended thinking', unreported: 'Unreported'
+};
+const effortOrder = Object.keys(effortLabels);
+const nonReasoningEfforts = new Set(['none', 'non-reasoning', 'non-thinking']);
+const shortModelName = name => name.replace(/ \([^()]+\)$/, '').replace(/^(?:Claude|GPT-[\d.]+|Gemini [\d.]+) /, '').replace(/ \d+(?:\.\d+)*$/, '');
+const outputRates = {
+  'Claude Opus 5.5': 20, 'Claude Sonnet 5.5': 10, 'Claude Sonnet 5': 10,
+  'GPT-6.1 Sol': 10, 'GPT-6 Luna': 0.5, 'GPT-5.6 Luna': 1.2
+};
+const estimateEditCost = row => row.tokens * outputRates[row.model] / 1000;
+const providerFor = name => name.startsWith('Claude ') ? 'Anthropic' : name.startsWith('Gemini ') ? 'Google' : 'OpenAI';
+const effortTables = {
+  edit: {
+    name: '3DCodeEdit',
+    title: '3D editing vs. output cost',
+    unit: 'All-pass rate (%)',
+    cost: 'per edit',
+    costLabel: 'Estimated output cost',
+    xLabel: 'Estimated output cost per edit (USD, log scale)',
+    costFor: estimateEditCost,
+    apiCell: 2,
+    url: 'https://arxiv.org/html/2610.38231v1#A7',
+    chartNote: 'Table 13',
+    columns: ['Model', 'Effort', 'All-pass rate', 'Output tokens / task', 'Estimated output cost'],
+    resultCells(row) {
+      const cost = estimateEditCost(row);
+      return [row.score.toFixed(1) + '%', row.tokens.toFixed(1) + 'k', Number.isFinite(cost) ? money(cost) : '—'];
+    },
+    data: editResults
+  },
+  webdev: {
+    name: 'WebDev Arena',
+    title: 'Web development vs. cost',
+    unit: 'Arena score',
+    cost: 'per task',
+    costLabel: 'Median task cost',
+    xLabel: 'Median cost per task (USD, log scale)',
+    costFor: row => row.cost,
+    apiCell: 2,
+    url: 'https://arena.ai/leaderboard/code/webdev',
+    chartNote: 'Nov 23, 2026 · Overall · Arena marks Gemini 4 Neon and Hydrogen as pre-release',
+    columns: ['Model', 'Effort', 'Arena score · Nov 23', 'Votes · Nov 23', 'Median task cost · Nov 23'],
+    resultCells(row) {
+      const latest = row.latest;
+      const number = value => value.toLocaleString('en-US');
+      const interval = latest && (latest.upper === latest.lower ? ' ±' + latest.upper : ' +' + latest.upper + '/−' + latest.lower);
+      return [latest ? number(latest.score) + interval : '—', latest ? number(latest.votes) : '—', row.cost ? money(row.cost) : '—'];
+    },
+    data: arenaResults
+  },
+  benchcad: {
+    name: 'BenchCAD',
+    title: 'Programmatic CAD vs. cost',
+    unit: 'Core score (0–1)',
+    scoreDigits: 3,
+    scoreScale: {min: 0, max: 1, step: .2},
+    cost: 'per case',
+    costFor: row => row.cost,
+    apiCell: 1,
+    url: 'https://benchcad.com/leaderboard',
+    chartNote: 'BenchCAD 2.1 Core · 100 cases across six tasks · OpenAI ran in Codex and Anthropic in Claude Code. Scores reflect each model and its harness. ≈ indicates an estimate.',
+    columns: ['Model', 'Effort', 'Core score', 'Cost / case', 'Harness'],
+    resultCells(row) {
+      const score = approximate(row.estimatedScore, row.score.toFixed(3));
+      return [
+        row.interval ? score + ' ±' + row.interval.toFixed(3) : score,
+        approximate(row.estimatedCost, money(row.cost)),
+        ({OpenAI: 'Codex', Anthropic: 'Claude Code', Google: 'Gemini CLI'})[providerFor(row.model)]
+      ];
+    },
+    data: benchCadResults
+  },
+  frontier3d: {
+    name: 'Frontier3DBench',
+    title: '3D objects, scenes and worlds vs. cost',
+    unit: 'Overall score (0–100)',
+    cost: 'per task',
+    costLabel: 'Estimated API cost per task',
+    xLabel: 'Estimated API cost per task (USD, log scale)',
+    costFor: row => row.cost,
+    apiCell: 4,
+    url: 'https://lab.einsia.ai/frontier3dbench/#leaderboard',
+    chartNote: '145 tasks · Overall score weights objects 30%, scenes 30%, and worlds 40%. The authors report one effort setting per model. Costs are API estimates from Figure 5 of the paper.',
+    columns: ['Model', 'Effort', 'Overall', 'Blender objects', 'Blender scenes', 'UE5 worlds', 'Estimated cost / task'],
+    resultCells(row) {
+      return [row.score, row.objects, row.scenes, row.worlds].map(score => score.toFixed(2))
+        .concat(approximate(row.estimatedCost, money(row.cost)));
+    },
+    data: frontier3DResults
+  }
+};
+
+const primaryTabs = ['intelligence', 'tone', 'three', 'webdev'];
+const archivedTabs = ['video', 'edit', 'benchcad', 'frontier3d'];
+const archivedSet = new Set(archivedTabs);
+
+const colors = { OpenAI: 'var(--openai)', Anthropic: 'var(--anthropic)', Google: 'var(--google)' };
+const $ = id => document.getElementById(id);
+const money = n => '$' + n.toLocaleString('en-US', {minimumFractionDigits: n < .005 ? 4 : 2, maximumFractionDigits: n < 1 ? 4 : 2});
+const dollars = n => '$' + Number(n.toPrecision(10)).toLocaleString('en-US', {maximumFractionDigits: 10});
+const scoreText = (n, d) => n.toLocaleString('en-US', {maximumFractionDigits: d.scoreDigits ?? (d.unit === 'Elo' ? 0 : 2)});
+const approximate = (estimated, text) => estimated ? '≈' + text : text;
+
+// $200/mo subscription plan estimates (as of Dec 10, 2026):
+// Anthropic Claude Ultra ($200/mo): $1,590/wk (wokey.ai, week of Nov 30 - Dec 7, 2026); Fable 5.2 capped at half weekly limit ($574/wk).
+// OpenAI ChatGPT Pro ($200/mo): $1,095/wk (wokey.ai, Dec 2026; consistent with Control Room Plus/Pro logs).
+// Google AI Ultra 20x ($199.99/mo): $2,400/wk (subvalue.app & 20x measured Pro $120/wk); Carbon & Argon charged 3x API ($800/wk).
+const subscriptionPlan = {
+  asOf: 'Dec 10, 2026',
+  Anthropic: {plan: 'Claude Ultra', price: 200, mult: 200 / (1590 * 4.33), weekly: 1590},
+  OpenAI: {plan: 'ChatGPT Pro', price: 200, mult: 200 / (1095 * 4.33), weekly: 1095},
+  Google: {plan: 'Google AI Ultra 20x', price: 199.99, mult: 199.99 / (2400 * 4.33), weekly: 2400},
+  models: {
+    'Claude Fable 5.2': {mult: 200 / (574 * 4.33), weekly: 574},
+    'Gemini 4 Carbon': {mult: 199.99 / (800 * 4.33), weekly: 800},
+    'Gemini 4 Argon': {mult: 199.99 / (800 * 4.33), weekly: 800}
+  }
+};
+const planFor = model => {
+  const base = subscriptionPlan[providerFor(model)];
+  return {...base, ...(subscriptionPlan.models[model.replace(/ \([^()]+\)$/, '')] || {})};
+};
+const shownCost = (model, apiCost) => apiCost * planFor(model).mult;
+const weekShare = (model, apiCost) => { const w = planFor(model).weekly; return w ? apiCost / w : null; };
+const percent = n => n == null ? 'Not in plan' : (n * 100 < 0.01 ? '<0.01' : (n * 100).toLocaleString('en-US', {maximumFractionDigits: n * 100 < 1 ? 2 : 1})) + '%';
+const pointScore = (row, dataset) => approximate(row[6]?.estimatedScore, scoreText(row[3], dataset));
+const pointCost = row => approximate(row[6]?.estimatedCost, money(row[4]));
+const htmlAttribute = value => value.replace(/[&"<>]/g, char => ({'&':'&amp;', '"':'&quot;', '<':'&lt;', '>':'&gt;'})[char]);
+const effortName = row => (effortLabels[row[2]] || effortLabels.unreported) + (row[5] ? ' · Default fallback' : '');
+
+const allDatasets = {...datasets, ...effortTables};
+let current = 'intelligence', provider = 'All', showPrevious = false, archiveOpen = false, visibleRows = [], chartAxes, activePoint;
+const providers = ['OpenAI', 'Anthropic', 'Google'];
+
+function renderButtons(id, type, items, selected, className) {
+  $(id).innerHTML = items.map(([value, label]) => {
+    const active = selected === value;
+    return `<button type="button" class="${className}${active ? ' active' : ''}" data-${type}="${htmlAttribute(value)}" aria-pressed="${active}">${label}</button>`;
+  }).join('');
+}
+
+function setArchiveOpen(open) {
+  archiveOpen = open;
+  $('archive-menu').hidden = !open;
+  $('archive-toggle').setAttribute('aria-expanded', String(open));
+}
+
+function render() {
+  const table = effortTables[current], dataset = table || datasets[current];
+  const lineup = modelLineup.map(generations => generations[Number(showPrevious)])
+    .filter(model => model && (provider === 'All' || providerFor(model) === provider));
+  const selectedModels = new Set(lineup);
+  const allModels = new Set(modelLineup.flat());
+  const modelFor = row => table ? row.lineupModel || row.model : row[0];
+  const plotResults = dataset.data.filter(row => allModels.has(modelFor(row))).map(row => ({
+    model: modelFor(row),
+    point: table ? [row.model, providerFor(row.model), row.effort, row.score, table.costFor(row), false, row] : row
+  })).map(({model, point}) => {
+    const p = [...point];
+    p[4] = shownCost(point[0], point[4]);
+    p[7] = point[4];
+    return {model, point: p};
+  }).filter(({point: [, , effort, score, cost]}) =>
+    !nonReasoningEfforts.has(effort) && Number.isFinite(score) && Number.isFinite(cost) && cost > 0);
+
+  const scaleRows = plotResults.map(({point}) => point);
+  const latestModels = new Set(modelLineup.map(([latest]) => latest));
+  const mainRows = plotResults.filter(({model}) => latestModels.has(model)).map(({point}) => point);
+  chartAxes = scaleRows.length ? benchmarkAxes(mainRows.length ? mainRows : scaleRows, scaleRows, dataset.scoreScale) : null;
+  const visibleResults = plotResults.filter(({model}) => selectedModels.has(model));
+  const plottedModels = new Set(visibleResults.map(({model}) => model));
+  const missingModels = lineup.filter(model => !plottedModels.has(model));
+  visibleRows = visibleResults.map(({point}) => point);
+
+  const tabs = primaryTabs.map(key => [key, allDatasets[key].name]);
+  const providerButtons = providers.map(name => [name, `<i class="dot" aria-hidden="true" style="background:${colors[name]}"></i>${name}`]);
+  renderButtons('tabs', 'tab', tabs, current, 'tab');
+  renderButtons('providers', 'provider', [['All', 'All providers'], ...providerButtons], provider, 'chip');
+
+  const isArchived = archivedSet.has(current);
+  $('archive-toggle').classList.toggle('active', isArchived);
+  $('archive-label').textContent = isArchived ? `Archive: ${dataset.name}` : 'Archive';
+  $('archived-pill').hidden = !isArchived;
+  $('archive-items').innerHTML = archivedTabs.map(key => {
+    const active = current === key;
+    return `<button type="button" role="menuitem" class="archive-item${active ? ' active' : ''}" data-tab="${htmlAttribute(key)}">${htmlAttribute(allDatasets[key].name)}${active ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
+  }).join('');
+
+  $('previous-generation').setAttribute('aria-pressed', showPrevious);
+  $('previous-generation').classList.toggle('active', showPrevious);
+  $('title').textContent = dataset.title;
+  $('coverage-message').textContent = missingModels.length
+    ? `${showPrevious ? 'Previous' : 'Latest'} generation results unavailable for ${missingModels.join(', ')}`
+    : '';
+  $('coverage-warning').hidden = !missingModels.length;
+  $('source').href = dataset.url;
+  $('sub-note').innerHTML = `$200/mo plan estimates (${subscriptionPlan.asOf}): <a href="https://wokey.ai/claude-usage-limits" target="_blank" rel="noreferrer">Claude Ultra</a> ~$1,590/wk (Fable $574/wk) · <a href="https://wokey.ai/codex-usage-limits" target="_blank" rel="noreferrer">ChatGPT Pro</a> ~$1,095/wk · <a href="https://subvalue.app/plans/google-ai-ultra-20x/" target="_blank" rel="noreferrer">Google AI Ultra 20x</a> ~$2,400/wk (Carbon/Argon $800/wk).`;
+  $('effort-panel').hidden = !table;
+
+  if (table) renderEffortTable(table, table.data.filter(row => selectedModels.has(modelFor(row))));
+  draw();
+}
+
+function renderEffortTable(table, results) {
+  const head = $('effort-head');
+  head.replaceChildren();
+  const header = head.insertRow();
+  const columns = table.columns.filter((_, i) => i !== table.apiCell + 2);
+  for (const label of [...columns, 'Subscription cost', 'Share of weekly limit']) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = label;
+    header.append(cell);
+  }
+  const body = $('effort-rows');
+  body.replaceChildren();
+  for (const result of results) {
+    const row = body.insertRow();
+    const modelCell = document.createElement('th');
+    modelCell.scope = 'row';
+    modelCell.textContent = result.model;
+    row.append(modelCell);
+    row.insertCell().textContent = effortLabels[result.effort] || effortLabels.unreported;
+    table.resultCells(result).forEach((value, i) => { if (i !== table.apiCell) row.insertCell().textContent = value; });
+    const api = table.costFor(result), ok = Number.isFinite(api) && api > 0;
+    row.insertCell().textContent = ok ? approximate(result.estimatedCost, money(shownCost(result.model, api))) : '—';
+    row.insertCell().textContent = ok ? percent(weekShare(result.model, api)) : '—';
+  }
+}
+
+$('previous-generation').addEventListener('click', () => {
+  showPrevious = !showPrevious;
+  render();
+});
+
+$('archive-toggle').addEventListener('click', e => {
+  e.stopPropagation();
+  setArchiveOpen(!archiveOpen);
+});
+
+function benchmarkAxes(mainRows, allRows, scoreScale) {
+  const mainScoreAxis = scoreScale || scoreAxis(mainRows);
+  const score = allRows.every(row => row[3] >= mainScoreAxis.min && row[3] <= mainScoreAxis.max)
+    ? mainScoreAxis : scoreAxis(allRows);
+  return {cost: logAxis(mainRows.map(row => row[4]), allRows.map(row => row[4])), score};
+}
+
+function logAxis(values, allCosts) {
+  const sorted = [...values].sort((a,b)=>a-b), mid = Math.floor(sorted.length/2);
+  const median = sorted.length % 2 ? sorted[mid] : (sorted[mid-1]+sorted[mid])/2;
+  const span = 1.1 * Math.max(median/sorted[0], sorted.at(-1)/median, 1.15);
+  const min = Math.min(median/span, Math.min(...allCosts)/1.1);
+  const max = Math.max(median*span, Math.max(...allCosts)*1.1);
+  const ticks = [];
+  for (let exp=Math.floor(Math.log10(min)); exp<=Math.floor(Math.log10(max)); exp++) {
+    for (let m=1; m<=9; m++) {
+      const value = m * 10**exp;
+      if (value >= min && value <= max) ticks.push({value, priority: m===1 ? 0 : m===2 || m===5 ? 1 : 2});
+    }
+  }
+  return {min,max,ticks};
+}
+
+function scoreAxis(rows) {
+  const values = rows.map(r=>r[3]), low = Math.min(...values), high = Math.max(...values);
+  const spread = Math.max(high-low, 5), rough = spread/5, magnitude = 10**Math.floor(Math.log10(rough));
+  const step = ([1,2,5,10].find(n=>n*magnitude>=rough) || 10)*magnitude;
+  const min = Math.floor((low-spread*.1)/step)*step, max = Math.ceil((high+spread*.1)/step)*step;
+  return {min,max,step};
+}
+
+function placeLabels(points, left, right, top, bottom) {
+  const placed = [];
+  const intersects = (a,b) => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+  const pointBox = (p,pad) => ({left:p.x-pad,right:p.x+pad,top:p.y-pad,bottom:p.y+pad});
+  const density = p => points.filter(q=>Math.hypot(p.x-q.x,p.y-q.y)<45).length;
+  for (const p of points.filter(p=>p.label).sort((a,b)=>density(b)-density(a))) {
+    const half = p.label.length * 3.45 + 4;
+    let best, bestScore = Infinity;
+    for (let radius=17; radius<=145; radius+=5) {
+      if (radius > bestScore+half) break;
+      for (let i=0; i<24; i++) {
+        const angle = (i-3)*Math.PI/12;
+        const cx = p.x+Math.cos(angle)*(radius+half*.65), cy = p.y+Math.sin(angle)*radius;
+        const box = {left:cx-half,right:cx+half,top:cy-8,bottom:cy+8};
+        if (box.left<left || box.right>right || box.top<top || box.bottom>bottom ||
+            placed.some(q=>intersects(box,q.box)) || points.some(q=>intersects(box,pointBox(q,6)))) continue;
+        const tx = Math.max(box.left+1,Math.min(box.right-1,p.x));
+        const ty = Math.max(box.top+1,Math.min(box.bottom-1,p.y));
+        let score = radius;
+        for (const q of placed) {
+          for (const t of [.25,.5,.75]) {
+            if (intersects(q.box,pointBox({x:p.x+(tx-p.x)*t,y:p.y+(ty-p.y)*t},1))) score+=15;
+            if (intersects(box,pointBox({x:q.x+(q.tx-q.x)*t,y:q.y+(q.ty-q.y)*t},1))) score+=15;
+          }
+        }
+        if (score<bestScore) {bestScore=score;best={...p,cx,cy,tx,ty,box};}
+      }
+    }
+    if (!best) {
+      for (let cy=top+8; cy<=bottom-8&&!best; cy+=16) for(let cx=left+half;cx<=right-half&&!best;cx+=half*2) {
+        const box={left:cx-half,right:cx+half,top:cy-8,bottom:cy+8};
+        if (!placed.some(q=>intersects(box,q.box)) && !points.some(q=>intersects(box,pointBox(q,6)))) best={...p,cx,cy,tx:cx,ty:cy,box};
+      }
+    }
+    placed.push(best || {...p,cx:p.x,cy:p.y-16,tx:p.x,ty:p.y-10,box:pointBox({x:p.x,y:p.y-16},8)});
+  }
+  return placed.sort((a,b)=>a.id-b.id);
+}
+
+function chartSeries(points) {
+  const byModel = new Map();
+  for (const p of points) {
+    if (!byModel.has(p.model)) byModel.set(p.model, []);
+    byModel.get(p.model).push(p);
+  }
+  const series = [...byModel.values()];
+  const names = series.map(group => shortModelName(group[0].model));
+  series.forEach((group, index) => {
+    group.sort((a,b)=>effortOrder.indexOf(a.effort)-effortOrder.indexOf(b.effort));
+    for (const p of group) p.series = index;
+    const end = group.at(-1), name = names[index];
+    end.label = names.indexOf(name) === names.lastIndexOf(name) ? name : end.model;
+  });
+  return series;
+}
+
+function draw() {
+  hideTooltip();
+  const d = effortTables[current] || datasets[current], svg = $('chart');
+  const W = Math.max(250, Math.floor(svg.clientWidth)), H = W < 460 ? 430 : 460;
+  const left = W < 460 ? 39 : 53, right = W-17, top = 38, bottom = H-57;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const emptyMessage = `<text x="${(left+right)/2}" y="${(top+bottom)/2}" text-anchor="middle" class="axis">No results with costs</text>`;
+  if (!chartAxes) {
+    svg.innerHTML = emptyMessage;
+    return;
+  }
+  const {cost: a, score: b} = chartAxes;
+  const x = v => left + Math.log(v/a.min)/Math.log(a.max/a.min)*(right-left);
+  const y = v => bottom - (v-b.min)/(b.max-b.min)*(bottom-top);
+  const w = right-left, h = bottom-top;
+  let out = `<rect x="${left}" y="${top}" width="${w/2}" height="${h/2}" style="fill:var(--quad-good)"/>
+    <rect x="${left+w/2}" y="${top+h/2}" width="${w/2}" height="${h/2}" style="fill:var(--quad-bad)"/>
+    <text class="axis axis-title" x="${left}" y="20">${d.unit} ↑</text>`;
+  for(let val=b.min; val<=b.max+b.step/10; val+=b.step) {
+    const yy=y(val);
+    out+=`<line class="grid" x1="${left}" x2="${right}" y1="${yy}" y2="${yy}"/><text class="axis" text-anchor="end" x="${left-7}" y="${yy+4}">${scoreText(val,d)}</text>`;
+  }
+  const tickLabels = [];
+  for (const tick of [...a.ticks].sort((a,b)=>a.priority-b.priority)) {
+    const xx=x(tick.value), label=dollars(tick.value), half=label.length*3.1+4;
+    if(xx-half<0 || xx+half>W || tickLabels.some(t=>Math.abs(xx-t.x)<t.half+half)) continue;
+    tickLabels.push({x:xx,half,label,priority:tick.priority});
+  }
+  for(const tick of tickLabels) {
+    out+=`<line class="grid" x1="${tick.x}" x2="${tick.x}" y1="${top}" y2="${bottom}"/><text class="axis" text-anchor="middle" x="${tick.x}" y="${bottom+18}">${tick.label}</text>`;
+  }
+  out+=`<text class="axis axis-title" x="${(left+right)/2}" y="${H-13}" text-anchor="middle">Subscription cost ${d.cost} on $200 plans (USD, log scale)</text>`;
+  if (!visibleRows.length) {
+    svg.innerHTML = out + emptyMessage;
+    return;
+  }
+  const points = visibleRows.map(([model, provider, effort, score, cost], id) =>
+    ({id, model, effort, x:x(cost), y:y(score), color:colors[provider]}));
+  const series = chartSeries(points);
+  for (const group of series) {
+    if (group.length < 2) continue;
+    const [{series, color}] = group;
+    const coordinates = group.map(p=>`${p.x.toFixed(2)},${p.y.toFixed(2)}`).join(' ');
+    out += `<polyline class="series-line" data-series="${series}" points="${coordinates}" style="stroke:${color}" aria-hidden="true"/>`;
+  }
+  const labels = placeLabels(points, Math.max(3,left-10), W-4, top-11, bottom+3);
+  const labelsByPoint = new Map(labels.map(label => [label.id, label]));
+  out += labels.map(p=>`<line class="leader" data-series="${p.series}" x1="${p.x}" y1="${p.y}" x2="${p.tx}" y2="${p.ty}" style="stroke:${p.color}" aria-hidden="true"/>`).join('');
+  const paintOrder = [...points.filter(p=>!p.label), ...points.filter(p=>p.label)];
+  out += paintOrder.map(p=>{
+    const label = labelsByPoint.get(p.id);
+    const r = visibleRows[p.id];
+    const labelMarkup = label ? `<text class="model-label" x="${label.cx}" y="${label.cy}" text-anchor="middle" dominant-baseline="central" style="fill:${p.color}" aria-hidden="true">${htmlAttribute(p.label)}</text>` : '';
+    return `<g class="plot-item" data-series="${p.series}" data-point="${p.id}" tabindex="0" role="button" aria-label="${htmlAttribute(r[0])}, ${effortName(r)}, ${pointScore(r,d)} ${d.unit}, ${pointCost(r)} ${d.cost}">
+      <circle class="plot-dot" cx="${p.x}" cy="${p.y}" r="${label ? 4.9 : 4}" style="fill:${p.color}"/>
+      <circle class="plot-hit" cx="${p.x}" cy="${p.y}" r="8"/>
+      ${labelMarkup}
+    </g>`;
+  }).join('');
+  svg.innerHTML=out;
+}
+
+function hideTooltip() {
+  $('plot-tip').hidden=true;
+  if (!activePoint) return;
+  activePoint.classList.remove('is-active');
+  activePoint.removeAttribute('aria-describedby');
+  chart.classList.remove('has-series-focus');
+  for (const part of chart.querySelectorAll('.is-series-active')) part.classList.remove('is-series-active');
+  activePoint=null;
+}
+function showTooltip(point, event) {
+  const r=visibleRows[Number(point.dataset.point)], d=effortTables[current] || datasets[current], tip=$('plot-tip');
+  if (!r) return;
+  if (activePoint!==point) {
+    hideTooltip();
+    activePoint=point;
+    point.classList.add('is-active');
+    chart.classList.add('has-series-focus');
+    for (const part of chart.querySelectorAll(`[data-series="${point.dataset.series}"]`)) part.classList.add('is-series-active');
+    point.setAttribute('aria-describedby','plot-tip');
+    $('tip-dot').style.background=colors[r[1]];
+    $('tip-name').textContent=r[0];
+    $('tip-setting').textContent=r[1]+' · '+effortName(r);
+    $('tip-score-label').textContent=d.unit;
+    $('tip-score').textContent=pointScore(r,d);
+    $('tip-cost-label').textContent=planFor(r[0]).plan + ' cost';
+    $('tip-cost').textContent=pointCost(r);
+    $('tip-week').textContent=percent(weekShare(r[0], r[7]));
+    tip.hidden=false;
+  }
+  const dot=point.querySelector('circle').getBoundingClientRect(), gap=12;
+  const x=event?.clientX ?? dot.right, y=event?.clientY ?? dot.bottom;
+  const w=tip.offsetWidth, h=tip.offsetHeight;
+  tip.style.left=Math.max(8,Math.min(innerWidth-w-8,x+w+gap<=innerWidth-8 ? x+gap : x-w-gap))+'px';
+  tip.style.top=Math.max(8,Math.min(innerHeight-h-8,y+h+gap<=innerHeight-8 ? y+gap : y-h-gap))+'px';
+}
+
+const chart=$('chart');
+chart.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch') return;
+  const point=e.target.closest('[data-point]');
+  if(point) showTooltip(point,e);
+  else if(document.activeElement!==activePoint) hideTooltip();
+});
+chart.addEventListener('pointerleave',()=>{if(document.activeElement!==activePoint) hideTooltip();});
+chart.addEventListener('focusin',e=>{const p=e.target.closest('[data-point]');if(p) showTooltip(p);});
+chart.addEventListener('focusout',hideTooltip);
+chart.addEventListener('keydown',e=>{
+  const p=e.target.closest('[data-point]');
+  if(p && ['Enter',' '].includes(e.key)){e.preventDefault();showTooltip(p);}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    hideTooltip();
+    if(archiveOpen){setArchiveOpen(false);$('archive-toggle').focus();}
+  }
+});
+window.addEventListener('scroll',hideTooltip,{passive:true});
+let chartWidth;
+new ResizeObserver(()=>{
+  if(chart.clientWidth!==chartWidth){chartWidth=chart.clientWidth;draw();}
+}).observe(chart);
+document.addEventListener('click',e=>{
+  const p=e.target.closest('[data-point]');
+  if(p){showTooltip(p);return;}
+  hideTooltip();
+  if(archiveOpen && !e.target.closest('#archive-wrap')) setArchiveOpen(false);
+  const t=e.target.closest('[data-tab],[data-provider]');
+  if(!t) return;
+  const [kind,value]=Object.entries(t.dataset)[0], hadFocus=document.activeElement===t;
+  if(kind==='tab'){current=value;setArchiveOpen(false);}
+  if(kind==='provider') provider=value;
+  render();
+  if(hadFocus) document.querySelector(`[data-${kind}="${value}"]`)?.focus({preventScroll:true});
+});
+
+render();
+</script>
+</body>
+</html>
