@@ -748,19 +748,19 @@ const dollars = n => '$' + Number(n.toPrecision(10)).toLocaleString('en-US', {ma
 const scoreText = (n, d) => n.toLocaleString('en-US', {maximumFractionDigits: d.scoreDigits ?? (d.unit === 'Elo' ? 0 : 2)});
 const approximate = (estimated, text) => estimated ? '≈' + text : text;
 
-// $200/mo subscription plan estimates (as of Dec 10, 2026):
-// Anthropic Claude Ultra ($200/mo): $1,590/wk (wokey.ai, week of Nov 30 - Dec 7, 2026); Fable 5.2 capped at half weekly limit ($574/wk).
-// OpenAI ChatGPT Pro ($200/mo): $1,095/wk (wokey.ai, Dec 2026; consistent with Control Room Plus/Pro logs).
-// Google AI Ultra 20x ($199.99/mo): $2,400/wk (subvalue.app & 20x measured Pro $120/wk); Carbon & Argon charged 3x API ($800/wk).
+// $200/mo subscription plan estimates (all measured on real accounts by wokey.ai, Dec 2026):
+// Anthropic Claude Ultra ($200/mo): $1,590/wk (wokey.ai/claude-usage-limits); Fable 5.2 capped at half weekly limit ($574/wk).
+// OpenAI ChatGPT Pro ($200/mo): $1,095/wk (wokey.ai/codex-usage-limits).
+// Google AI Ultra 20x ($199.99/mo): $2,190/wk on Neon/Hydrogen (wokey.ai/antigravity-limits); Carbon charged 3x API ($730/wk).
 const subscriptionPlan = {
   asOf: 'Dec 10, 2026',
   Anthropic: {plan: 'Claude Ultra', price: 200, mult: 200 / (1590 * 4.33), weekly: 1590},
   OpenAI: {plan: 'ChatGPT Pro', price: 200, mult: 200 / (1095 * 4.33), weekly: 1095},
-  Google: {plan: 'Google AI Ultra 20x', price: 199.99, mult: 199.99 / (2400 * 4.33), weekly: 2400},
+  Google: {plan: 'Google AI Ultra 20x', price: 199.99, mult: 199.99 / (2190 * 4.33), weekly: 2190},
   models: {
     'Claude Fable 5.2': {mult: 200 / (574 * 4.33), weekly: 574},
-    'Gemini 4 Carbon': {mult: 199.99 / (800 * 4.33), weekly: 800},
-    'Gemini 4 Argon': {mult: 199.99 / (800 * 4.33), weekly: 800}
+    'Gemini 4 Carbon': {mult: 199.99 / (730 * 4.33), weekly: 730},
+    'Gemini 4 Argon': {mult: 199.99 / (730 * 4.33), weekly: 730}
   }
 };
 const planFor = model => {
@@ -841,7 +841,7 @@ function render() {
     : '';
   $('coverage-warning').hidden = !missingModels.length;
   $('source').href = dataset.url;
-  $('sub-note').innerHTML = `$200/mo plan estimates (${subscriptionPlan.asOf}): <a href="https://wokey.ai/claude-usage-limits" target="_blank" rel="noreferrer">Claude Ultra</a> ~$1,590/wk (Fable $574/wk) · <a href="https://wokey.ai/codex-usage-limits" target="_blank" rel="noreferrer">ChatGPT Pro</a> ~$1,095/wk · <a href="https://subvalue.app/plans/google-ai-ultra-20x/" target="_blank" rel="noreferrer">Google AI Ultra 20x</a> ~$2,400/wk (Carbon/Argon $800/wk).`;
+  $('sub-note').innerHTML = `$200/mo plan estimates (${subscriptionPlan.asOf}, measured by Wokey): <a href="https://wokey.ai/claude-usage-limits" target="_blank" rel="noreferrer">Claude Ultra</a> ~$1,590/wk (Fable $574/wk) · <a href="https://wokey.ai/codex-usage-limits" target="_blank" rel="noreferrer">ChatGPT Pro</a> ~$1,095/wk · <a href="https://wokey.ai/antigravity-limits" target="_blank" rel="noreferrer">Google AI Ultra 20x</a> ~$2,190/wk (Carbon $730/wk).`;
   $('effort-panel').hidden = !table;
 
   if (table) renderEffortTable(table, table.data.filter(row => selectedModels.has(modelFor(row))));
