@@ -6,6 +6,7 @@ Live page: https://neohuncho.github.io/model-atlas/
 
 ## Active benchmarks
 - **AA Intelligence** (Artificial Analysis Intelligence Index)
+- **Fanal 2.5D** (Custom — 2.5D illustrated asset agent benchmark, 6 briefs / 28 variants, blind visual score)
 - **ToneBench** (Towards AI writing quality)
 - **AA-3D** (Artificial Analysis 3D creation)
 - **WebDev Arena** (Arena web development)

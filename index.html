@@ -32,7 +32,10 @@ header{min-height:65px;border-bottom:1px solid var(--line);display:flex;align-it
 header time{color:var(--muted);font-size:12px}
 .nav-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:21px 0 14px}
 .tabs{display:flex;flex-wrap:wrap;gap:8px}
-.tab,.chip{border:1px solid var(--chip-line);background:transparent;color:var(--muted);border-radius:30px;padding:8px 13px;white-space:nowrap;font-size:13px;font-weight:600}
+.tab,.chip{border:1px solid var(--chip-line);background:transparent;color:var(--muted);border-radius:30px;padding:8px 13px;white-space:nowrap;font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.custom-tag{font-size:10px;font-weight:700;letter-spacing:.02em;padding:1.5px 6px;border-radius:999px;background:var(--chip-on-bg);color:var(--chip-on-fg);border:1px solid var(--chip-on-line);line-height:1.35}
+.tab.active .custom-tag{background:var(--lime);color:#182925;border-color:var(--lime)}
+.custom-pill{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--chip-on-bg);border:1px solid var(--chip-on-line);color:var(--chip-on-fg);font-size:11px;font-weight:700}
 .tab.active{background:var(--ink);border-color:var(--ink);color:var(--tab-on-fg)}
 .tab:focus-visible,.chip:focus-visible,.archive-item:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .archive-wrap{position:relative;margin-left:auto}
@@ -83,6 +86,60 @@ header time{color:var(--muted);font-size:12px}
 .effort-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4}
 .effort-table th,.effort-table td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
 .effort-table td:nth-child(n+3){white-space:nowrap;font-variant-numeric:tabular-nums}
+.f2-bar{position:sticky;top:0;z-index:5;background:var(--surface);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:4px 0 12px;margin-bottom:10px;border-bottom:1px solid var(--grid)}
+.f2-views{display:flex;align-items:center;gap:5px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+.f2-views::-webkit-scrollbar{display:none}
+.f2-sep{width:1px;height:16px;background:var(--line);flex:none;margin:0 2px}
+.f2-back{border:1px solid var(--chip-line);background:var(--quad-good);color:var(--ink);border-radius:999px;padding:5px 10px;font-size:12px;font-weight:700;white-space:nowrap;flex:none}
+.f2-back:hover{background:var(--ink);border-color:var(--ink);color:var(--tab-on-fg)}
+.f2-sort{display:inline-flex;gap:4px;flex:none}
+.f2-mwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.f2-m{width:100%;min-width:760px;border-collapse:separate;border-spacing:0}
+.f2-m th,.f2-m td{padding:7px 5px;border-bottom:1px solid var(--grid);vertical-align:middle}
+.f2-m tbody tr:last-child td{border-bottom:0}
+.f2-m tbody tr:hover td{background:var(--quad-bad)}
+.f2-m th{font-size:12px;font-weight:700;color:var(--axis-title);text-align:center;border-bottom:1px solid var(--line);vertical-align:bottom;padding-bottom:9px}
+.f2-m th:first-child,.f2-m td:first-child{position:sticky;left:0;z-index:2;background:var(--surface);text-align:left;width:168px;min-width:155px;padding-left:4px;padding-right:10px}
+.f2-m tbody tr:hover td:first-child{background:var(--quad-bad)}
+.f2-colbtn{border:0;background:transparent;color:var(--ink);font-size:12.5px;font-weight:700;padding:2px 6px;border-radius:7px;white-space:nowrap}
+.f2-colbtn:hover{background:var(--quad-good);color:var(--green)}
+.f2-sel{display:block;margin:3px auto 0;max-width:104px;border:1px solid var(--line);background:var(--quad-bad);color:var(--muted);border-radius:999px;padding:1.5px 6px;font-size:11px;font-weight:600}
+.f2-mname{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;white-space:nowrap}
+.f2-mmeta{display:flex;gap:7px;padding-left:14px;margin-top:2px;font-size:12px;font-variant-numeric:tabular-nums}
+.f2-mmeta strong{font-weight:700}.f2-mmeta span{color:var(--muted)}
+.f2-dim{opacity:.38}
+.f2-th{position:relative;width:100%;max-width:148px;aspect-ratio:1;margin:0 auto;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#f0e5d2 0%,#e4d4bb 52%,#d8c3a5 100%);cursor:zoom-in;transition:transform .14s,border-color .14s}
+.f2-th:hover{transform:translateY(-2px);border-color:var(--green)}
+.f2-th img{width:100%;height:100%;object-fit:cover;display:block}
+.f2-th.contain img{object-fit:contain}
+.f2-sc{position:absolute;top:5px;right:5px;padding:1px 6px;border-radius:999px;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.92);color:#182925;box-shadow:0 1px 3px rgba(0,0,0,.15);line-height:1.35}
+.f2-sc.top{background:#182925;color:#d9f46b}
+.f2-play{position:absolute;bottom:5px;left:5px;width:18px;height:18px;border-radius:50%;background:rgba(24,41,37,.78);color:#fff;font-size:10px;display:grid;place-items:center;padding-left:1px}
+.f2-shots{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.f2-grid{display:grid;gap:10px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.f2-grid.wide{grid-template-columns:1fr}
+@media(max-width:960px){.f2-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px){.f2-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.f2-tile{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--surface)}
+.f2-thead{padding:7px 9px;display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--grid);font-size:12px}
+.f2-tname{display:flex;align-items:center;gap:5px;font-weight:700;min-width:0}
+.f2-tname span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.f2-tright{display:flex;gap:6px;font-variant-numeric:tabular-nums;flex:none}
+.f2-tright span{color:var(--muted)}
+.f2-tmedia{background:linear-gradient(180deg,#f0e5d2 0%,#e4d4bb 52%,#d8c3a5 100%);cursor:zoom-in;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.f2-grid.portrait .f2-tmedia{aspect-ratio:9/16}
+.f2-grid.anim .f2-tmedia{aspect-ratio:4/4.2}
+.f2-tmedia img{width:100%;height:100%;object-fit:cover;display:block}
+.f2-grid.anim .f2-tmedia img,.f2-grid.wide .f2-tmedia img{object-fit:contain;height:auto;max-height:100%}
+.f2-lb{position:fixed;inset:0;background:rgba(12,20,17,.92);z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:14px 18px 18px;color:#eef3ef}
+.f2-lb-top{width:100%;max-width:1080px;display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:700}
+.f2-lb-btn{border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);color:#fff;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600}
+.f2-lb-stage{flex:1;min-height:0;width:100%;max-width:1080px;display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0}
+.f2-lb-stage img{max-height:100%;max-width:calc(100% - 88px);border-radius:10px;background:#eadcc4;object-fit:contain}
+.f2-lb-nav{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.09);color:#fff;font-size:18px;display:grid;place-items:center;flex:none}
+.f2-lb-shots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px}
+.f2-lb-shot{border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#d6e0d9;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600}
+.f2-lb-shot.active{background:var(--lime);border-color:var(--lime);color:#182925}
 @media(max-width:540px){
   .shell{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
   .card{padding:13px 12px;border-radius:12px}
@@ -101,7 +158,7 @@ header time{color:var(--muted);font-size:12px}
 <div class="shell">
 <header>
   <h1 class="brand"><span class="mark" aria-hidden="true">✳</span>Model Atlas</h1>
-  <time datetime="2026-12-14">Dec 14, 2026</time>
+  <time datetime="2026-12-18">Dec 18, 2026</time>
 </header>
 <div class="nav-row">
   <nav id="tabs" class="tabs" aria-label="Benchmarks"></nav>
@@ -121,6 +178,7 @@ header time{color:var(--muted);font-size:12px}
   <div class="chart-head">
     <div class="chart-heading">
       <h2 id="title"></h2>
+      <span id="custom-pill" class="custom-pill" hidden>Custom benchmark</span>
       <span id="archived-pill" class="archived-pill" hidden>Archived</span>
       <p id="coverage-warning" class="coverage-warning" role="status" hidden><span aria-hidden="true">⚠</span><span id="coverage-message"></span></p>
     </div>
@@ -144,7 +202,20 @@ header time{color:var(--muted);font-size:12px}
     <thead id="effort-head"></thead><tbody id="effort-rows"></tbody>
   </table></div>
 </section>
+<section class="card" id="fanal2d-panel" hidden aria-label="Fanal 2.5D previews">
+  <div class="f2-bar" id="f2-bar"></div>
+  <div id="f2-body"></div>
+</section>
 </main>
+</div>
+<div class="f2-lb" id="f2-lb" hidden role="dialog" aria-modal="true" aria-label="Preview">
+  <div class="f2-lb-top"><span id="f2-lb-title"></span><button type="button" class="f2-lb-btn" id="f2-lb-close">✕</button></div>
+  <div class="f2-lb-stage">
+    <button type="button" class="f2-lb-nav" id="f2-lb-prev" aria-label="Previous model">‹</button>
+    <img id="f2-lb-img" src="" alt="">
+    <button type="button" class="f2-lb-nav" id="f2-lb-next" aria-label="Next model">›</button>
+  </div>
+  <div class="f2-lb-shots" id="f2-lb-shots"></div>
 </div>
 <script id="atlas-data">
 // Sources and snapshot dates are displayed in the benchmark tabs.
@@ -430,11 +501,23 @@ const arenaResults = [
   {"rank":157,"model":"Devstral Medium (2507)","configuration":"Devstral Medium (2507)","effort":"unreported","score":1070,"upper":31,"lower":31,"preliminary":false,"votes":832}
 ];
 
+// Custom Fanal 2.5D Asset Agent Benchmark (Dec 18, 2026): 7 models x 6 briefs (28 variants), blind visual score (0-10) vs API-equiv. cost per brief.
+const fanal2dData = {"briefs": [["set_exterior_cam3d", "A · Exterior", "A", "a-cam3d"], ["set_interior_update", "B · Interior", "B", "b-reverse-low"], ["character_cast", "C · Character", "C", "c-hana-cu"], ["prop_hands_macro", "D · Props", "D", "d-book-open"], ["motion_acting", "E · Motion", "E", "e-recoil"], ["vehicle_animated", "F · Vehicle", "F", "f-side"]], "shots": [["a-cam3d", "cam3d", "set_exterior_cam3d", "portrait", 1], ["a-cam3d-pan", "cam3d pan", "set_exterior_cam3d", "portrait", 1], ["a-hook2d", "hook 2D", "set_exterior_cam3d", "portrait", 1], ["a-reverse2d", "reverse 2D", "set_exterior_cam3d", "portrait", 1], ["a-dof", "DOF", "set_exterior_cam3d", "portrait", 1], ["b-reverse-low", "reverse", "set_interior_update", "portrait", 1], ["b-dof", "DOF", "set_interior_update", "portrait", 1], ["b-split", "split", "set_interior_update", "portrait", 1], ["c-hana-cu", "Hana CU", "character_cast", "portrait", 1], ["c-hana-loose-cu", "Hana loose", "character_cast", "portrait", 1], ["c-takeda-cu", "Takeda CU", "character_cast", "portrait", 1], ["c-lineup", "lineup", "character_cast", "wide", 1], ["c-arm-raised", "raised arm", "character_cast", "wide", 0], ["c-expr-strip", "expressions", "character_cast", "wide", 0], ["d-book-open", "book", "prop_hands_macro", "portrait", 1], ["d-bowl", "bowl", "prop_hands_macro", "anim", 0], ["d-stamp", "stamp", "prop_hands_macro", "anim", 0], ["d-stitch", "stitch", "prop_hands_macro", "anim", 0], ["d-shears-open", "shears", "prop_hands_macro", "portrait", 1], ["e-recoil", "recoil", "motion_acting", "anim", 0], ["e-walk", "walk", "motion_acting", "anim", 0], ["e-desk", "desk", "motion_acting", "anim", 0], ["e-ledger", "ledger", "motion_acting", "anim", 0], ["e-walk-front-strip", "front walk", "motion_acting", "wide", 0], ["e-banner-strip", "banner", "motion_acting", "wide", 0], ["e-takes", "takes", "motion_acting", "wide", 0], ["f-side", "moving", "vehicle_animated", "anim", 0], ["f-side-hood-down", "hood down", "vehicle_animated", "portrait", 1], ["f-side-sandwich", "layer test", "vehicle_animated", "portrait", 1], ["f-rear3q", "rear 3/4", "vehicle_animated", "portrait", 1], ["f-milepost", "milepost", "vehicle_animated", "portrait", 1]], "models": [{"k": "neon-high", "m": "Gemini 4 Neon", "p": "Google", "e": "high", "l": "Neon · high", "all": [9.37, 2.6025], "ex": [9.38, 2.5441], "j": {"set_exterior_cam3d": [8.5, 2.7982], "set_interior_update": [9.5, 2.4256], "character_cast": [9.7, 2.738], "prop_hands_macro": [9.6, 2.2482], "motion_acting": [9.3, 2.8946], "vehicle_animated": [9.6, 2.5103]}}, {"k": "neon-medium", "m": "Gemini 4 Neon", "p": "Google", "e": "medium", "l": "Neon · med", "all": [8.58, 1.5778], "ex": [8.68, 1.567], "j": {"set_exterior_cam3d": [8.1, 1.5937], "set_interior_update": [9.0, 1.7758], "character_cast": [9.2, 1.9793], "prop_hands_macro": [7.9, 1.3396], "motion_acting": [8.1, 1.6315], "vehicle_animated": [9.2, 1.1467]}}, {"k": "hydrogen-high", "m": "Gemini 4 Hydrogen", "p": "Google", "e": "high", "l": "Hydrogen · high", "all": [8.38, 1.5232], "ex": [8.16, 1.5296], "j": {"set_exterior_cam3d": [7.8, 1.6316], "set_interior_update": [9.2, 1.6099], "character_cast": [8.3, 1.9338], "prop_hands_macro": [8.1, 1.3743], "motion_acting": [9.5, 1.4913], "vehicle_animated": [7.4, 1.0985]}}, {"k": "sol-medium", "m": "GPT-6.2 Sol", "p": "OpenAI", "e": "medium", "l": "Sol · med", "all": [8.05, 0.4418], "ex": [8.7, 0.4224], "j": {"set_exterior_cam3d": [9.2, 0.5108], "set_interior_update": [8.0, 0.3771], "character_cast": [8.7, 0.4235], "prop_hands_macro": [8.8, 0.4509], "motion_acting": [4.8, 0.5388], "vehicle_animated": [8.8, 0.3496]}}, {"k": "sol-low", "m": "GPT-6.2 Sol", "p": "OpenAI", "e": "low", "l": "Sol · low", "all": [7.42, 0.2355], "ex": [7.42, 0.2279], "j": {"set_exterior_cam3d": [7.4, 0.2301], "set_interior_update": [7.5, 0.2407], "character_cast": [6.2, 0.3066], "prop_hands_macro": [7.4, 0.1881], "motion_acting": [7.4, 0.2738], "vehicle_animated": [8.6, 0.1739]}}, {"k": "hydrogen-medium", "m": "Gemini 4 Hydrogen", "p": "Google", "e": "medium", "l": "Hydrogen · med", "all": [6.67, 0.4889], "ex": [6.7, 0.4741], "j": {"set_exterior_cam3d": [5.5, 0.533], "set_interior_update": [7.3, 0.4866], "character_cast": [7.1, 0.5655], "prop_hands_macro": [6.4, 0.4331], "motion_acting": [6.5, 0.563], "vehicle_animated": [7.2, 0.3522]}}, {"k": "neon-low", "m": "Gemini 4 Neon", "p": "Google", "e": "low", "l": "Neon · low", "all": [6.1, 0.718], "ex": [6.22, 0.7683], "j": {"set_exterior_cam3d": [4.9, 0.8416], "set_interior_update": [4.5, 0.8082], "character_cast": [7.4, 0.9289], "prop_hands_macro": [6.8, 0.6936], "motion_acting": [5.5, 0.4669], "vehicle_animated": [7.5, 0.5691]}}]};
+
 </script>
 <script>
 
 // AA snapshots use the values backing the published leaderboards.
 const datasets = {
+  "fanal2d": {
+    "name": "Fanal 2.5D",
+    "title": "Fanal 2.5D vs. cost",
+    "custom": true,
+    "unit": "Score (/10)",
+    "cost": "per brief",
+    "scoreDigits": 2,
+    "data": []
+  },
   "intelligence": {
     "name": "AA Intelligence",
     "title": "Intelligence vs. cost",
@@ -744,7 +827,7 @@ const effortTables = {
   }
 };
 
-const primaryTabs = ['intelligence', 'tone', 'three', 'webdev'];
+const primaryTabs = ['intelligence', 'fanal2d', 'tone', 'three', 'webdev'];
 const archivedTabs = ['video', 'edit', 'benchcad', 'frontier3d'];
 const archivedSet = new Set(archivedTabs);
 
@@ -783,7 +866,23 @@ const htmlAttribute = value => value.replace(/[&"<>]/g, char => ({'&':'&amp;', '
 const effortName = row => (effortLabels[row[2]] || effortLabels.unreported) + (row[5] ? ' · Default fallback' : '');
 
 const allDatasets = {...datasets, ...effortTables};
-let current = 'intelligence', provider = 'All', showPrevious = false, archiveOpen = false, visibleRows = [], chartAxes, activePoint;
+const initialHash = location.hash.slice(1);
+let current = allDatasets[initialHash] ? initialHash : 'intelligence', provider = 'All', showPrevious = false, archiveOpen = false, visibleRows = [], chartAxes, activePoint;
+let f2View = 'all', f2Sort = 'score', f2Lb = null;
+const f2Briefs = Object.fromEntries(fanal2dData.briefs.map(b => [b[0], b]));
+const f2Shots = Object.fromEntries(fanal2dData.shots.map(s => [s[0], s]));
+const f2ShotsByBrief = Object.fromEntries(fanal2dData.briefs.map(b => [b[0], fanal2dData.shots.filter(s => s[2] === b[0])]));
+const f2ColShot = Object.fromEntries(fanal2dData.briefs.map(b => [b[0], b[3]]));
+const f2ActiveShot = Object.fromEntries(fanal2dData.briefs.map(b => [b[0], b[3]]));
+const f2ModelsByKey = Object.fromEntries(fanal2dData.models.map(m => [m.k, m]));
+const f2Pair = (m, v = f2View) => v === 'all' ? m.all : (v === 'ex' ? m.ex : m.j[v]);
+function syncFanal2d() {
+  const ds = datasets.fanal2d;
+  ds.title = f2View === 'all' ? 'Fanal 2.5D vs. cost' : (f2View === 'ex' ? 'Fanal 2.5D · Ex-motion' : `Fanal 2.5D · ${f2Briefs[f2View][1]}`);
+  ds.scoreDigits = (f2View === 'all' || f2View === 'ex') ? 2 : 1;
+  ds.data = fanal2dData.models.map(m => { const [s, c] = f2Pair(m); return [m.m, m.p, m.e, s, c, false]; });
+}
+syncFanal2d();
 const providers = ['OpenAI', 'Anthropic', 'Google'];
 
 function renderButtons(id, type, items, selected, className) {
@@ -800,6 +899,7 @@ function setArchiveOpen(open) {
 }
 
 function render() {
+  if (current === 'fanal2d') syncFanal2d();
   const table = effortTables[current], dataset = table || datasets[current];
   const lineup = modelLineup.map(generations => generations[Number(showPrevious)])
     .filter(model => model && (provider === 'All' || providerFor(model) === provider));
@@ -826,7 +926,7 @@ function render() {
   const missingModels = lineup.filter(model => !plottedModels.has(model));
   visibleRows = visibleResults.map(({point}) => point);
 
-  const tabs = primaryTabs.map(key => [key, allDatasets[key].name]);
+  const tabs = primaryTabs.map(key => [key, allDatasets[key].custom ? `${allDatasets[key].name}<span class="custom-tag">Custom</span>` : allDatasets[key].name]);
   const providerButtons = providers.map(name => [name, `<i class="dot" aria-hidden="true" style="background:${colors[name]}"></i>${name}`]);
   renderButtons('tabs', 'tab', tabs, current, 'tab');
   renderButtons('providers', 'provider', [['All', 'All providers'], ...providerButtons], provider, 'chip');
@@ -840,19 +940,89 @@ function render() {
     return `<button type="button" role="menuitem" class="archive-item${active ? ' active' : ''}" data-tab="${htmlAttribute(key)}">${htmlAttribute(allDatasets[key].name)}${active ? '<span aria-hidden="true">✓</span>' : ''}</button>`;
   }).join('');
 
+  $('previous-generation').hidden = !!dataset.custom;
   $('previous-generation').setAttribute('aria-pressed', showPrevious);
   $('previous-generation').classList.toggle('active', showPrevious);
   $('title').textContent = dataset.title;
+  $('custom-pill').hidden = !dataset.custom;
   $('coverage-message').textContent = missingModels.length
     ? `${showPrevious ? 'Previous' : 'Latest'} generation results unavailable for ${missingModels.join(', ')}`
     : '';
-  $('coverage-warning').hidden = !missingModels.length;
-  $('source').href = dataset.url;
+  $('coverage-warning').hidden = !!dataset.custom || !missingModels.length;
+  $('source').hidden = !dataset.url;
+  if (dataset.url) $('source').href = dataset.url;
   $('sub-note').innerHTML = `$200/mo plan estimates (${subscriptionPlan.asOf}, measured by Wokey): <a href="https://wokey.ai/claude-usage-limits" target="_blank" rel="noreferrer">Claude Ultra</a> ~$1,974/wk (Fable $574/wk) · <a href="https://wokey.ai/codex-usage-limits" target="_blank" rel="noreferrer">ChatGPT Pro</a> ~$919/wk · <a href="https://wokey.ai/antigravity-limits" target="_blank" rel="noreferrer">Google AI Ultra 20x</a> ~$2,190/wk (Carbon $730/wk).`;
   $('effort-panel').hidden = !table;
+  $('fanal2d-panel').hidden = current !== 'fanal2d';
 
   if (table) renderEffortTable(table, table.data.filter(row => selectedModels.has(modelFor(row))));
+  if (current === 'fanal2d') renderFanal2dPanel();
   draw();
+}
+
+function f2VisibleModels() {
+  const list = fanal2dData.models.filter(m => provider === 'All' || m.p === provider);
+  return [...list].sort((a, b) => {
+    const [sa, ca] = f2Pair(a), [sb, cb] = f2Pair(b);
+    return f2Sort === 'cost' ? (shownCost(a.m, ca) - shownCost(b.m, cb) || sb - sa) : (sb - sa || shownCost(a.m, ca) - shownCost(b.m, cb));
+  });
+}
+function f2Src(mk, sk, thumb) {
+  const s = f2Shots[sk];
+  return (thumb && s[4]) ? `fanal-2d/t/${mk}-${sk}.webp` : `fanal-2d/m/${mk}-${sk}.webp`;
+}
+function renderFanal2dPanel() {
+  const isAgg = f2View === 'all' || f2View === 'ex';
+  const chips = [
+    ['all', 'Overall'], ['ex', 'Ex-motion'], null,
+    ...fanal2dData.briefs.map(b => [b[0], b[1]])
+  ].map(it => !it ? '<span class="f2-sep"></span>' :
+    `<button type="button" class="chip${f2View === it[0] ? ' active' : ''}" data-f2view="${it[0]}">${htmlAttribute(it[1])}</button>`
+  ).join('');
+  $('f2-bar').innerHTML = `
+    <div class="f2-views">
+      ${f2View !== 'all' ? '<button type="button" class="f2-back" data-f2view="all">← All</button>' : ''}
+      ${chips}
+    </div>
+    <div class="f2-sort">
+      <button type="button" class="chip${f2Sort === 'score' ? ' active' : ''}" data-f2sort="score">Score ↓</button>
+      <button type="button" class="chip${f2Sort === 'cost' ? ' active' : ''}" data-f2sort="cost">Cost ↑</button>
+    </div>`;
+  const rows = f2VisibleModels();
+  if (isAgg) {
+    const top = Object.fromEntries(fanal2dData.briefs.map(b => [b[0], Math.max(...fanal2dData.models.map(m => m.j[b[0]][0]))]));
+    const ths = fanal2dData.briefs.map(b => {
+      const opts = f2ShotsByBrief[b[0]].map(s => `<option value="${s[0]}"${f2ColShot[b[0]] === s[0] ? ' selected' : ''}>${htmlAttribute(s[1])}${s[3] === 'anim' ? ' ▸' : ''}</option>`).join('');
+      const dim = f2View === 'ex' && b[0] === 'motion_acting';
+      return `<th class="${dim ? 'f2-dim' : ''}"><button type="button" class="f2-colbtn" data-f2view="${b[0]}">${htmlAttribute(b[1])}</button><select class="f2-sel" data-f2col="${b[0]}" aria-label="${htmlAttribute(b[1])} shot">${opts}</select></th>`;
+    }).join('');
+    const trs = rows.map(m => {
+      const [sc, api] = f2Pair(m);
+      const tds = fanal2dData.briefs.map(b => {
+        const sk = f2ColShot[b[0]], s = f2Shots[sk], bs = m.j[b[0]][0];
+        const dim = f2View === 'ex' && b[0] === 'motion_acting';
+        const contain = s[3] === 'anim' || (s[3] === 'wide' && !s[4]);
+        return `<td class="${dim ? 'f2-dim' : ''}"><div class="f2-th${contain ? ' contain' : ''}" data-f2lb="${m.k}|${sk}"><img src="${f2Src(m.k, sk, true)}" loading="lazy" alt="${htmlAttribute(m.l)} ${htmlAttribute(b[1])}"><span class="f2-sc${bs >= top[b[0]] - 1e-6 ? ' top' : ''}">${bs.toFixed(1)}</span>${s[3] === 'anim' ? '<span class="f2-play">▸</span>' : ''}</div></td>`;
+      }).join('');
+      return `<tr><td><div class="f2-mname"><i class="dot" style="background:${colors[m.p]}"></i>${htmlAttribute(m.l)}</div><div class="f2-mmeta"><strong>${sc.toFixed(2)}</strong><span>${money(shownCost(m.m, api))}</span></div></td>${tds}</tr>`;
+    }).join('');
+    $('f2-body').innerHTML = `<div class="f2-mwrap"><table class="f2-m"><thead><tr><th>Model</th>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
+  } else {
+    const shots = f2ShotsByBrief[f2View], cur = f2ActiveShot[f2View], kind = f2Shots[cur][3];
+    const pills = shots.map(s => `<button type="button" class="chip${s[0] === cur ? ' active' : ''}" data-f2shot="${s[0]}">${htmlAttribute(s[1])}${s[3] === 'anim' ? ' ▸' : ''}</button>`).join('');
+    const tiles = rows.map(m => {
+      const [sc, api] = m.j[f2View];
+      return `<div class="f2-tile"><div class="f2-thead"><div class="f2-tname"><i class="dot" style="background:${colors[m.p]}"></i><span>${htmlAttribute(m.l)}</span></div><div class="f2-tright"><span>${money(shownCost(m.m, api))}</span><strong>${sc.toFixed(1)}</strong></div></div><div class="f2-tmedia" data-f2lb="${m.k}|${cur}"><img src="${f2Src(m.k, cur, false)}" loading="lazy" alt="${htmlAttribute(m.l)}"></div></div>`;
+    }).join('');
+    $('f2-body').innerHTML = `<div class="f2-shots">${pills}</div><div class="f2-grid ${kind}">${tiles}</div>`;
+  }
+}
+function renderF2Lb() {
+  if (!f2Lb) return;
+  const m = f2ModelsByKey[f2Lb.mk], s = f2Shots[f2Lb.sk], b = f2Briefs[s[2]];
+  $('f2-lb-title').innerHTML = `<span style="display:inline-flex;align-items:center;gap:7px"><i class="dot" style="background:${colors[m.p]}"></i>${htmlAttribute(m.l)} · ${htmlAttribute(b[2])} · ${htmlAttribute(s[1])} · ${m.j[s[2]][0].toFixed(1)}</span>`;
+  $('f2-lb-img').src = f2Src(m.k, s[0], false);
+  $('f2-lb-shots').innerHTML = f2ShotsByBrief[s[2]].map(x => `<button type="button" class="f2-lb-shot${x[0] === s[0] ? ' active' : ''}" data-f2lbshot="${x[0]}">${htmlAttribute(x[1])}${x[3] === 'anim' ? ' ▸' : ''}</button>`).join('');
 }
 
 function renderEffortTable(table, results) {
@@ -1092,6 +1262,12 @@ chart.addEventListener('keydown',e=>{
   if(p && ['Enter',' '].includes(e.key)){e.preventDefault();showTooltip(p);}
 });
 document.addEventListener('keydown',e=>{
+  if(f2Lb){
+    if(e.key==='Escape'){f2Lb=null;$('f2-lb').hidden=true;return;}
+    const list=f2VisibleModels();
+    if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const i=list.findIndex(x=>x.k===f2Lb.mk);f2Lb.mk=list[(i+(e.key==='ArrowRight'?1:-1)+list.length)%list.length].k;renderF2Lb();return;}
+    if(e.key==='ArrowUp'||e.key==='ArrowDown'){e.preventDefault();const ss=f2ShotsByBrief[f2Shots[f2Lb.sk][2]];const i=ss.findIndex(x=>x[0]===f2Lb.sk);f2Lb.sk=ss[(i+(e.key==='ArrowDown'?1:-1)+ss.length)%ss.length][0];renderF2Lb();return;}
+  }
   if(e.key==='Escape'){
     hideTooltip();
     if(archiveOpen){setArchiveOpen(false);$('archive-toggle').focus();}
@@ -1103,6 +1279,18 @@ new ResizeObserver(()=>{
   if(chart.clientWidth!==chartWidth){chartWidth=chart.clientWidth;draw();}
 }).observe(chart);
 document.addEventListener('click',e=>{
+  const f2v=e.target.closest('[data-f2view]');
+  if(f2v){f2View=f2v.dataset.f2view;render();return;}
+  const f2s=e.target.closest('[data-f2sort]');
+  if(f2s){f2Sort=f2s.dataset.f2sort;renderFanal2dPanel();return;}
+  const f2sh=e.target.closest('[data-f2shot]');
+  if(f2sh){f2ActiveShot[f2View]=f2sh.dataset.f2shot;renderFanal2dPanel();return;}
+  const f2o=e.target.closest('[data-f2lb]');
+  if(f2o){const [mk,sk]=f2o.dataset.f2lb.split('|');f2Lb={mk,sk};renderF2Lb();$('f2-lb').hidden=false;return;}
+  const f2ls=e.target.closest('[data-f2lbshot]');
+  if(f2ls&&f2Lb){f2Lb.sk=f2ls.dataset.f2lbshot;renderF2Lb();return;}
+  if(e.target===$('f2-lb')||e.target===$('f2-lb-close')){f2Lb=null;$('f2-lb').hidden=true;return;}
+  if(e.target===$('f2-lb-prev')||e.target===$('f2-lb-next')){if(f2Lb){const list=f2VisibleModels();const i=list.findIndex(x=>x.k===f2Lb.mk);f2Lb.mk=list[(i+(e.target===$('f2-lb-next')?1:-1)+list.length)%list.length].k;renderF2Lb();}return;}
   const p=e.target.closest('[data-point]');
   if(p){showTooltip(p);return;}
   hideTooltip();
@@ -1110,10 +1298,14 @@ document.addEventListener('click',e=>{
   const t=e.target.closest('[data-tab],[data-provider]');
   if(!t) return;
   const [kind,value]=Object.entries(t.dataset)[0], hadFocus=document.activeElement===t;
-  if(kind==='tab'){current=value;setArchiveOpen(false);}
+  if(kind==='tab'){current=value;setArchiveOpen(false);try{history.replaceState(null,'',value==='intelligence'?location.pathname:'#'+value);}catch{}}
   if(kind==='provider') provider=value;
   render();
   if(hadFocus) document.querySelector(`[data-${kind}="${value}"]`)?.focus({preventScroll:true});
+});
+document.addEventListener('change',e=>{
+  const sel=e.target.closest('[data-f2col]');
+  if(sel){f2ColShot[sel.dataset.f2col]=sel.value;renderFanal2dPanel();}
 });
 
 render();
