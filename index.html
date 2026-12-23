@@ -158,7 +158,7 @@ header time{color:var(--muted);font-size:12px}
 <div class="shell">
 <header>
   <h1 class="brand"><span class="mark" aria-hidden="true">✳</span>Model Atlas</h1>
-  <time datetime="2026-12-21">Dec 21, 2026</time>
+  <time datetime="2026-12-23">Dec 23, 2026</time>
 </header>
 <div class="nav-row">
   <nav id="tabs" class="tabs" aria-label="Benchmarks"></nav>
@@ -222,8 +222,8 @@ header time{color:var(--muted);font-size:12px}
 // Shared lineup for every benchmark. Each family is ordered [latest, immediate predecessor].
 const modelLineup = [
   ["Claude Fable 5.2", "Claude Fable 5.1"],
-  ["Claude Opus 5.5", "Claude Opus 5"],
-  ["Claude Sonnet 5.5", "Claude Sonnet 5"],
+  ["Claude Opus 5.6", "Claude Opus 5.5"],
+  ["Claude Sonnet 5.6", "Claude Sonnet 5.5"],
   ["Claude Haiku 5.5", "Claude Haiku 4.5"],
   ["GPT-6.3 Astra", "GPT-6.2 Astra"],
   ["GPT-6.2 Sol", "GPT-6.1 Sol"],
@@ -521,11 +521,21 @@ const datasets = {
   "intelligence": {
     "name": "AA Intelligence",
     "title": "Intelligence vs. cost",
-    "chartNote": "Intelligence Index v5.1 · checked Dec 21, 2026 · AA prices Gemini 4 Carbon and Argon at Google's Dec 1 rates ($4 / $20 per 1M tokens)",
+    "chartNote": "Intelligence Index v5.1 · checked Dec 23, 2026 · AA prices Gemini 4 Carbon and Argon at Google's Dec 1 rates ($4 / $20 per 1M tokens)",
     "url": "https://artificialanalysis.ai/leaderboards/models",
     "unit": "Index score",
     "cost": "per index task",
     "data": [
+      ["Claude Opus 5.6", "Anthropic", "max", 64.8220829086377, 11.557824559869363, true],
+      ["Claude Opus 5.6", "Anthropic", "xhigh", 61.9853089762242, 3.4770609930777407, true],
+      ["Claude Opus 5.6", "Anthropic", "high", 61.2017898455013, 2.198452817470491, true],
+      ["Claude Opus 5.6", "Anthropic", "medium", 58.9123694324357, 1.6224370061720166, true],
+      ["Claude Opus 5.6", "Anthropic", "low", 58.7071304407288, 1.4431539012653907, true],
+      ["Claude Sonnet 5.6", "Anthropic", "max", 59.1400012794192, 7.886194832494178, true],
+      ["Claude Sonnet 5.6", "Anthropic", "xhigh", 57.3980468690018, 2.829016964280915, true],
+      ["Claude Sonnet 5.6", "Anthropic", "high", 54.2498241094267, 1.4245657091622699, true],
+      ["Claude Sonnet 5.6", "Anthropic", "medium", 49.0657375386896, 0.7409643101756117, true],
+      ["Claude Sonnet 5.6", "Anthropic", "low", 45.9235210984581, 0.5561813470750244, true],
       ["Claude Fable 5.2", "Anthropic", "max", 61.6210085199667, 32.62961090672733, true],
       ["Claude Fable 5.2", "Anthropic", "xhigh", 58.9850085111108, 18.259961335094822, true],
       ["Claude Fable 5.2", "Anthropic", "high", 58.0533971742478, 11.003059116911079, true],
@@ -611,11 +621,21 @@ const datasets = {
   "tone": {
     "name": "ToneBench",
     "title": "Writing quality vs. cost",
-    "chartNote": "Dec 14, 2026",
+    "chartNote": "Dec 22, 2026",
     "url": "https://benchmark.towardsai.com/models/",
     "unit": "Writing score",
     "cost": "per script",
     "data": [
+      ["Claude Opus 5.6", "Anthropic", "max", 85.2, 5.87, false],
+      ["Claude Opus 5.6", "Anthropic", "xhigh", 85.6, 0.539, false],
+      ["Claude Opus 5.6", "Anthropic", "high", 85.0, 0.26, false],
+      ["Claude Opus 5.6", "Anthropic", "medium", 83.5, 0.165, false],
+      ["Claude Opus 5.6", "Anthropic", "low", 83.1, 0.163, false],
+      ["Claude Sonnet 5.6", "Anthropic", "max", 84.8, 1.334, false],
+      ["Claude Sonnet 5.6", "Anthropic", "xhigh", 84.8, 0.416, false],
+      ["Claude Sonnet 5.6", "Anthropic", "high", 84.7, 0.174, false],
+      ["Claude Sonnet 5.6", "Anthropic", "medium", 84.4, 0.089, false],
+      ["Claude Sonnet 5.6", "Anthropic", "low", 84.7, 0.084, false],
       ["Claude Fable 5.2", "Anthropic", "max", 84.8, 5.35, false],
       ["Claude Fable 5.2", "Anthropic", "xhigh", 84.5, 2.0, false],
       ["Claude Fable 5.2", "Anthropic", "high", 84.3, 1.22, false],
@@ -836,12 +856,12 @@ const approximate = (estimated, text) => estimated ? '≈' + text : text;
 
 // $200/mo subscription plan estimates (all measured on real accounts by wokey.ai, Dec 2026):
 // Anthropic Claude Ultra ($200/mo): $2,045/wk (wokey.ai/claude-usage-limits); Fable 5.2 capped at half weekly limit ($574/wk).
-// OpenAI ChatGPT Pro ($200/mo): $919/wk (wokey.ai/codex-usage-limits).
+// OpenAI ChatGPT Pro ($200/mo): $1,180/wk (wokey.ai/codex-usage-limits).
 // Google AI Ultra 20x ($199.99/mo): $2,190/wk on Neon/Helium (wokey.ai/antigravity-limits); Carbon charged 3x API ($730/wk).
 const subscriptionPlan = {
   asOf: 'Dec 21, 2026',
   Anthropic: {plan: 'Claude Ultra', price: 200, mult: 200 / (2045 * 4.33), weekly: 2045},
-  OpenAI: {plan: 'ChatGPT Pro', price: 200, mult: 200 / (919 * 4.33), weekly: 919},
+  OpenAI: {plan: 'ChatGPT Pro', price: 200, mult: 200 / (1180 * 4.33), weekly: 1180},
   Google: {plan: 'Google AI Ultra 20x', price: 199.99, mult: 199.99 / (2190 * 4.33), weekly: 2190},
   models: {
     'Claude Fable 5.2': {mult: 200 / (574 * 4.33), weekly: 574},
@@ -953,7 +973,7 @@ function render() {
   $('coverage-warning').hidden = !!dataset.custom || !missingModels.length;
   $('source').hidden = !dataset.url;
   if (dataset.url) $('source').href = dataset.url;
-  $('sub-note').innerHTML = `$200/mo plan estimates (${subscriptionPlan.asOf}, measured by Wokey): <a href="https://wokey.ai/claude-usage-limits" target="_blank" rel="noreferrer">Claude Ultra</a> ~$2,045/wk (Fable $574/wk) · <a href="https://wokey.ai/codex-usage-limits" target="_blank" rel="noreferrer">ChatGPT Pro</a> ~$919/wk · <a href="https://wokey.ai/antigravity-limits" target="_blank" rel="noreferrer">Google AI Ultra 20x</a> ~$2,190/wk (Carbon $730/wk).`;
+  $('sub-note').innerHTML = `$200/mo plan estimates (${subscriptionPlan.asOf}, measured by Wokey): <a href="https://wokey.ai/claude-usage-limits" target="_blank" rel="noreferrer">Claude Ultra</a> ~$2,045/wk (Fable $574/wk) · <a href="https://wokey.ai/codex-usage-limits" target="_blank" rel="noreferrer">ChatGPT Pro</a> ~$1,180/wk · <a href="https://wokey.ai/antigravity-limits" target="_blank" rel="noreferrer">Google AI Ultra 20x</a> ~$2,190/wk (Carbon $730/wk).`;
   $('effort-panel').hidden = !table;
   $('fanal2d-panel').hidden = current !== 'fanal2d';
 

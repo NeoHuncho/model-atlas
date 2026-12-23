@@ -15,5 +15,5 @@ Additional benchmarks (**Code2Video-AA**, **3DCodeEdit**, **BenchCAD**, **Fronti
 
 ## Subscription estimates (Dec 21, 2026)
 - **Claude Ultra ($200/mo):** ~$2,045/wk API equivalent (Fable 5.2 capped at $574/wk) — [wokey.ai](https://wokey.ai/claude-usage-limits)
-- **ChatGPT Pro ($200/mo):** ~$919/wk API equivalent — [wokey.ai](https://wokey.ai/codex-usage-limits)
+- **ChatGPT Pro ($200/mo):** ~$1,180/wk API equivalent — [wokey.ai](https://wokey.ai/codex-usage-limits)
 - **Google AI Ultra 20x ($199.99/mo):** ~$2,190/wk API equivalent on Neon/Hydrogen (Carbon charged at 3× API, $730/wk) — [wokey.ai](https://wokey.ai/antigravity-limits)
